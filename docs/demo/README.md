@@ -13,6 +13,13 @@ Duas telas gravadas ao mesmo tempo, com o mesmo estado:
 A fila do host atualiza ao vivo com a música do Bruno (que entra antes da segunda música da Ana, pela
 regra justa). Depois a música atual acaba e a próxima começa nas duas telas.
 
+## Como as duas telas ficam distintas
+As gravações são montadas num palco (`stage.mjs`): fundo claro que contrasta com o app escuro, uma
+janela de navegador em volta do host, um aparelho em volta do convidado e um rótulo acima de cada tela,
+dizendo o aparelho e quem está usando. O layout fica só nesse arquivo: dele saem a moldura (um SVG com
+"buracos" transparentes onde as telas aparecem) e as posições que o `ffmpeg` usa para encaixar cada
+gravação.
+
 ## Como funciona
 - `page.route` intercepta tudo que vai para `http://127.0.0.1:3000` e responde segundo o contrato de
   `docs/api.md`. O script sobe o Vite na porta 5174 com `VITE_API_URL` apontando para esse endereço.
@@ -35,9 +42,9 @@ Saída em `docs/assets/`:
 
 | Arquivo | Uso |
 | --- | --- |
-| `demo.mp4`, `demo.jpg` | as duas telas lado a lado (1414×844), para embutir em sites |
+| `demo.mp4`, `demo.jpg` | o palco com as duas telas (1606×1060), para embutir em sites |
 | `demo-host.mp4`, `demo-host.jpg` | vídeo e poster da tela do host |
 | `demo-convidado.mp4`, `demo-convidado.jpg` | vídeo e poster da tela do convidado |
-| `demo.gif` | as duas telas lado a lado, para o README |
+| `demo.gif` | o palco em tamanho menor, para o README |
 
 O Playwright fica só aqui, com `package.json` próprio: não entra nas dependências do app nem no CI.
