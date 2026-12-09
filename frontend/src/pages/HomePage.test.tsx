@@ -1,12 +1,22 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { saveHostToken } from '../auth/hostToken';
 import { mockApi, renderAt } from '../test/utils';
 
 describe('HomePage', () => {
-  it('invites the visitor to log in with Spotify', () => {
+  it('lets the visitor log in with Spotify only after accepting the terms', async () => {
     renderAt('/');
 
     expect(screen.getByRole('heading', { name: 'Jukebox Hub' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Entrar com Spotify' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Entrar com Spotify' })).toBeDisabled();
+
+    await userEvent.click(
+      screen.getByRole('checkbox', {
+        name: /Li e aceito os Termos de uso e a Política de privacidade/,
+      }),
+    );
+
     expect(screen.getByRole('link', { name: 'Entrar com Spotify' })).toHaveAttribute(
       'href',
       'http://127.0.0.1:3000/auth/spotify',

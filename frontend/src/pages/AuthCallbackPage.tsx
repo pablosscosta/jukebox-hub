@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { exchangeLoginCode } from '../api/client';
 import { saveHostToken } from '../auth/hostToken';
 import { Loading } from '../components/Loading';
+import { CONTACT_EMAIL } from '../contact';
 
 // Error codes sent by the backend in ?error=... after the Spotify login.
 const ERROR_MESSAGES: Record<string, string> = {
@@ -14,9 +15,6 @@ const ERROR_MESSAGES: Record<string, string> = {
     'Sua conta Spotify ainda não foi liberada para criar parties nesta versão de demonstração.',
 };
 
-// Who to ask for access (set at build time). Optional: without it the page just says to ask
-// whoever sent the link.
-const CONTACT_EMAIL: string | undefined = import.meta.env.VITE_CONTACT_EMAIL;
 const GENERIC_ERROR = 'Algo deu errado no login. Tente de novo.';
 
 // The backend sends the host here with a one-time ?code=... that we trade for the access token.

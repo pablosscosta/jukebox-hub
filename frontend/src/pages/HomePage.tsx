@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { spotifyLoginUrl } from '../api/client';
 import { getHostToken } from '../auth/hostToken';
 
@@ -10,6 +10,7 @@ export function HomePage() {
   const location = useLocation();
   const navigate = useNavigate();
   // Read once: the state is then cleared, so a reload doesn't show the notice again.
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [disconnected] = useState(
     () => (location.state as { disconnected?: boolean } | null)?.disconnected === true,
   );
@@ -32,9 +33,28 @@ export function HomePage() {
       )}
       <h1>Jukebox Hub</h1>
       <p>Crie uma festa e deixe seus convidados escolherem a próxima música.</p>
-      <a className="button button-primary" href={spotifyLoginUrl}>
-        Entrar com Spotify
-      </a>
+      <label className="consent">
+        <input
+          type="checkbox"
+          checked={acceptedTerms}
+          onChange={(event) => {
+            setAcceptedTerms(event.target.checked);
+          }}
+        />
+        <span>
+          Li e aceito os <Link to="/termos">Termos de uso</Link> e a{' '}
+          <Link to="/privacidade">Política de privacidade</Link>
+        </span>
+      </label>
+      {acceptedTerms ? (
+        <a className="button button-primary" href={spotifyLoginUrl}>
+          Entrar com Spotify
+        </a>
+      ) : (
+        <button type="button" className="button-primary" disabled>
+          Entrar com Spotify
+        </button>
+      )}
       <p className="hint" style={{ marginTop: 'var(--space-6)' }}>
         Quem cria a party precisa de Spotify Premium. Os convidados entram pelo link, sem conta.
       </p>
