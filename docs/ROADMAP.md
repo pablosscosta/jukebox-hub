@@ -40,13 +40,22 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - O logo do Spotify (versão branca, 70 px) aparece uma vez em cada bloco com conteúdo do Spotify
   - Capas sem corte (`object-fit: contain`) e com cantos de 4 px nas miniaturas e 8 px nas grandes
 
+## Disponibilidade
+- [ ] **Limites de uso** (`feat/availability-limits`)
+  - No máximo 10 streams ao vivo (SSE) ao mesmo tempo; acima disso, `503 stream_capacity` com
+    `Retry-After`, sobrando threads do Puma para o resto da API e para o `/up`
+  - Quem não consegue o stream recarrega a fila a cada 15 s e tenta o stream de novo depois de 1 min
+  - Busca (20/min) e adicionar música (10/min) limitadas por participante, não por IP: numa festa
+    todos estão no mesmo Wi-Fi
+  - Entrar na party (30/min) e trocar o código de login (10/min) limitados por IP
+  - No máximo 50 participantes por party (`422 party_full`)
+
 ## Depois do MVP
 - [ ] Identidade visual: logo e favicon próprios (hoje o site usa o ícone padrão do Vite), usados também
   no README e no link compartilhado (Open Graph). As cores e o tema escuro já estão definidos.
 - [ ] Votação para pular faixa
 - [ ] Busca de faixas com cache
 - [ ] Histórico de parties do host
-- [ ] Rate limiting por participante
 - [ ] Avaliar: host reordenar a fila (hoje a ordem é calculada pela regra justa)
 - [ ] Playlist de fundo: quando a fila acaba, tocar uma playlist escolhida pelo host (`context_uri`) até
   alguém adicionar uma música. Hoje a música para: o Autoplay do Spotify só continua a partir de um
