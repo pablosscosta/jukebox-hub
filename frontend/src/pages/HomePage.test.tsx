@@ -9,7 +9,9 @@ describe('HomePage', () => {
 
     expect(screen.getByRole('heading', { name: 'Jukebox Hub' })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Entrar com Spotify' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Entrar com Spotify' })).toBeDisabled();
+    const disabledLogin = screen.getByRole('button', { name: 'Entrar com Spotify' });
+    expect(disabledLogin).toBeDisabled();
+    expect(disabledLogin).toHaveAccessibleDescription(/Li e aceito os Termos de uso/);
 
     await userEvent.click(
       screen.getByRole('checkbox', {

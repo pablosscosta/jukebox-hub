@@ -9,8 +9,8 @@ const SPOTIFY_APPS_URL = 'https://www.spotify.com/account/apps/';
 export function HomePage() {
   const location = useLocation();
   const navigate = useNavigate();
-  // Read once: the state is then cleared, so a reload doesn't show the notice again.
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  // Read once: the state is then cleared, so a reload doesn't show the notice again.
   const [disconnected] = useState(
     () => (location.state as { disconnected?: boolean } | null)?.disconnected === true,
   );
@@ -41,7 +41,7 @@ export function HomePage() {
             setAcceptedTerms(event.target.checked);
           }}
         />
-        <span>
+        <span id="consent-text">
           Li e aceito os <Link to="/termos">Termos de uso</Link> e a{' '}
           <Link to="/privacidade">Política de privacidade</Link>
         </span>
@@ -51,7 +51,7 @@ export function HomePage() {
           Entrar com Spotify
         </a>
       ) : (
-        <button type="button" className="button-primary" disabled>
+        <button type="button" className="button-primary" disabled aria-describedby="consent-text">
           Entrar com Spotify
         </button>
       )}

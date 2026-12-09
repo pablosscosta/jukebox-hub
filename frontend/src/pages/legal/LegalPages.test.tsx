@@ -14,6 +14,7 @@ describe('legal pages', () => {
       screen.getByRole('heading', { name: 'Cookies e armazenamento no navegador' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Desconectar Spotify/)).toBeInTheDocument();
+    expect(screen.getByText(/6 meses sem usar a Jukebox Hub/)).toBeInTheDocument();
     expect(screen.getByText(/Pablo Costa/)).toBeInTheDocument();
   });
 
@@ -25,6 +26,8 @@ describe('legal pages', () => {
       screen.getByRole('heading', { name: 'Spotify como terceiro beneficiário' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/engenharia reversa/)).toBeInTheDocument();
+    expect(screen.getByText(/obras derivadas/)).toBeInTheDocument();
+    expect(screen.getByText(/não o Spotify nem outros terceiros/)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Sem garantias' })).toBeInTheDocument();
     expect(
       screen.getByText(/nenhuma garantia nem declaração em nome do Spotify/),

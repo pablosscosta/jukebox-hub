@@ -43,8 +43,9 @@ export function PrivacyPage() {
         <li>Uma party encerra depois de 6 horas sem atividade, ou quando o host encerra.</li>
         <li>Os dados da party, dos convidados e da fila são apagados 24 horas depois do fim.</li>
         <li>
-          Os dados do host ficam até ele desconectar a conta, ou até o Spotify deixar de aceitar o
-          acesso (o que acontece, no máximo, 6 meses depois do login).
+          Os dados do host ficam até ele desconectar a conta. Se o host passar 6 meses sem usar a
+          Jukebox Hub, apagamos os dados dele automaticamente. Se ele tirar o acesso pelo site do
+          Spotify, apagamos na próxima vez que a Jukebox Hub tentar usar esse acesso.
         </li>
       </ul>
 
@@ -56,7 +57,8 @@ export function PrivacyPage() {
         </li>
         <li>
           <strong>Render:</strong> o serviço que hospeda a Jukebox Hub. Os registros técnicos do
-          servidor (como endereço IP e horário das requisições) ficam com ele.
+          servidor (como endereço IP, horário e endereço das requisições) ficam com ele. Nomes e
+          buscas digitados não entram nesses registros.
         </li>
       </ul>
 
@@ -66,7 +68,8 @@ export function PrivacyPage() {
         que o login termina. Depois disso, o navegador guarda uma chave de acesso no armazenamento
         local (localStorage), para você continuar na party se recarregar a página. Não usamos
         cookies de rastreamento nem de terceiros. Você pode apagar esses dados a qualquer momento
-        nas configurações do navegador, ou clicando em "Sair".
+        nas configurações do navegador. O host também pode clicar em "Sair"; para convidados, a
+        chave deixa de funcionar quando a party acaba.
       </p>
 
       <h2>Como desconectar e apagar seus dados</h2>

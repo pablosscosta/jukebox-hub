@@ -54,13 +54,13 @@ export function JoinPartyForm({ partyId, onJoined, onEnded }: Props) {
           autoComplete="nickname"
         />
       </label>
-      <button type="submit" className="button-primary" disabled={submitting}>
-        {submitting ? 'Entrando...' : 'Entrar na party'}
-      </button>
       <p className="hint">
         Ao entrar, você concorda com os <Link to="/termos">Termos de uso</Link> e a{' '}
         <Link to="/privacidade">Política de privacidade</Link>.
       </p>
+      <button type="submit" className="button-primary" disabled={submitting}>
+        {submitting ? 'Entrando...' : 'Entrar na party'}
+      </button>
     </form>
   );
 }
