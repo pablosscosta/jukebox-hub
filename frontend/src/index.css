@@ -299,7 +299,8 @@ legend {
   height: 96px;
   border-radius: var(--radius);
   background: var(--surface-raised);
-  object-fit: cover;
+  /* Spotify's guidelines: cover art is never cropped. */
+  object-fit: contain;
 }
 
 .now-playing-info {
@@ -401,8 +402,10 @@ legend {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  /* Spotify's guidelines: 4px corners on small artwork, 8px on large. */
+  border-radius: 4px;
   background: var(--surface-raised);
+  object-fit: contain;
 }
 
 .track-info > span {
@@ -581,4 +584,23 @@ form .hint a {
   gap: var(--space-6);
   padding: var(--space-6) var(--space-4) var(--space-8);
   font-size: 0.875rem;
+}
+
+/* ---------- Attribution to Spotify ---------- */
+
+/* Song titles link to Spotify: same look as the text, underlined on hover and focus. */
+.track-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.track-link:hover,
+.track-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Clear space around the logo: half the icon's height, as the brand guidelines ask. */
+.spotify-logo {
+  display: block;
+  margin: var(--space-2) 0;
 }

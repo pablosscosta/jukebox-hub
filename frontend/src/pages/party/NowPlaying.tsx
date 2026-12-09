@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Queue, Track } from '../../api/client';
+import { SpotifyLogo } from '../../components/SpotifyLogo';
+import { SpotifyTrackLink } from '../../components/SpotifyTrackLink';
 import type { HostControls } from './hostControls';
 import { ProgressBar } from './ProgressBar';
 
@@ -76,7 +78,9 @@ function Song({ track, startedAt, detail, tag, action }: SongProps) {
       )}
       <div className="now-playing-info">
         <p className="now-playing-title">
-          {track.title}
+          <SpotifyTrackLink trackId={track.trackId} title={track.title}>
+            {track.title}
+          </SpotifyTrackLink>
           {tag && <span className="tag">{tag}</span>}
         </p>
         <p>
@@ -84,6 +88,7 @@ function Song({ track, startedAt, detail, tag, action }: SongProps) {
         </p>
         {startedAt && <ProgressBar startedAt={startedAt} durationMs={track.durationMs} />}
         {action && <div className="now-playing-actions">{action}</div>}
+        <SpotifyLogo />
       </div>
     </div>
   );

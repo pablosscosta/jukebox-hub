@@ -239,6 +239,53 @@ describe('Jukebox', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Essa party já terminou.');
   });
 
+  describe('attribution to Spotify', () => {
+    function expectSpotifyLink(container: HTMLElement, title: string, trackId: string) {
+      const link = within(container).getByRole('link', { name: `Abrir ${title} no Spotify` });
+      expect(link).toHaveAttribute('href', `https://open.spotify.com/track/${trackId}`);
+      expect(link).toHaveAttribute('target', '_blank');
+    }
+
+    it('links the songs in the queue back to Spotify, with its logo', async () => {
+      openJoinedParty({
+        [`GET ${partyPath}/queue`]: queue([queueItem(wave, '11')], {
+          nowPlaying: { ...queueItem(ipanema, '10'), status: 'playing' },
+          playbackState: 'playing',
+        }),
+      });
+
+      const nowPlaying = await screen.findByRole('region', { name: 'Tocando agora' });
+      expectSpotifyLink(nowPlaying, 'Garota de Ipanema', 'ipanema');
+      expect(within(nowPlaying).getByRole('img', { name: 'Spotify' })).toBeInTheDocument();
+
+      const upNext = screen.getByRole('region', { name: /Próximas/ });
+      expectSpotifyLink(upNext, 'Wave', 'wave');
+      expect(within(upNext).getByRole('img', { name: 'Spotify' })).toBeInTheDocument();
+    });
+
+    it('links the search results back to Spotify, with its logo', async () => {
+      openJoinedParty({
+        [`GET ${partyPath}/queue`]: queue(),
+        [`GET ${partyPath}/search`]: { status: 200, body: [ipanema, wave] },
+      });
+
+      await search('bossa');
+
+      const searchSection = screen.getByRole('region', { name: 'Adicionar música' });
+      await within(searchSection).findByRole('list', { name: 'Resultados da busca' });
+      expectSpotifyLink(searchSection, 'Garota de Ipanema', 'ipanema');
+      expectSpotifyLink(searchSection, 'Wave', 'wave');
+      expect(within(searchSection).getByRole('img', { name: 'Spotify' })).toBeInTheDocument();
+    });
+
+    it('shows no Spotify logo while there is no Spotify content', async () => {
+      openJoinedParty({ [`GET ${partyPath}/queue`]: queue() });
+
+      expect(await screen.findByText(/A fila está vazia/)).toBeInTheDocument();
+      expect(screen.queryByRole('img', { name: 'Spotify' })).not.toBeInTheDocument();
+    });
+  });
+
   it('shows the song that is playing, without host buttons for a guest', async () => {
     openJoinedParty({
       [`GET ${partyPath}/queue`]: queue([queueItem(wave, '11')], {
