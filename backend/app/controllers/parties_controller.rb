@@ -1,11 +1,6 @@
 class PartiesController < ApplicationController
   before_action :authenticate_host!, only: %i[create finish]
 
-  rescue_from Parties::Create::PremiumRequired do
-    render_error("premium_required", "Para tocar músicas pela Jukebox Hub você precisa do Spotify Premium.",
-                 status: :forbidden)
-  end
-
   rescue_from Parties::Create::DeviceUnavailable do
     render_error("device_unavailable", "Esse device não está mais disponível. Abra o Spotify nele e tente de novo.",
                  status: :unprocessable_content)

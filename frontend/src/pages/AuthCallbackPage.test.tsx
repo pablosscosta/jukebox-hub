@@ -4,7 +4,7 @@ import { mockApi, renderAt } from '../test/utils';
 
 describe('AuthCallbackPage', () => {
   it('trades the login code for a token and opens the host page', async () => {
-    const host = { id: '1', displayName: 'Pablo', premium: true };
+    const host = { id: '1', displayName: 'Pablo' };
     const fetchMock = mockApi({
       'POST /auth/token': { status: 201, body: { token: 'host-token', host } },
       'GET /me': { status: 200, body: host },

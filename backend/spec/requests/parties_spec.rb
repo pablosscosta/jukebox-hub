@@ -73,13 +73,10 @@ RSpec.describe "Parties" do
       expect(response.parsed_body.dig("party", "id")).to eq(current.id)
     end
 
-    it "answers 403 when the host isn't Premium" do
-      host.update!(product: "free")
+    it "creates the party for a host whose plan Spotify no longer sends" do
+      create_party(name: "Churrasco", deviceId: "device-1")
 
-      create_party
-
-      expect(response).to have_http_status(:forbidden)
-      expect(response.parsed_body.dig("error", "code")).to eq("premium_required")
+      expect(response).to have_http_status(:created)
     end
 
     it "answers 422 when the device isn't available" do

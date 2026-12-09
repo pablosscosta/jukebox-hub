@@ -186,8 +186,8 @@ npm run format:check      # Prettier
 ```
 
 Os testes cobrem o login completo com o Spotify simulado pelo WebMock: troca do código, `state`
-inválido, PKCE, código de uso único, renovação e revogação de tokens; a criação da party (Premium,
-uma ativa por host, device disponível); a entrada do convidado; a fila (busca, limite de 5, sem
+inválido, PKCE, código de uso único, renovação e revogação de tokens; a criação da party (uma ativa
+por host, device disponível); a entrada do convidado; a fila (busca, limite de 5, sem
 duplicatas, ordem justa testada por cenários); o playback (avanço pelo job, pausa, música do host pelo
 Spotify, cliques repetidos e jobs atrasados que não pulam músicas a mais); e o tempo real e o ciclo de
 vida (avisos SSE, encerrar, expirar e apagar parties). No frontend, as telas de início, de retorno do

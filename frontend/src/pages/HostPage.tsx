@@ -62,7 +62,6 @@ export function HostPage() {
       {host ? (
         <>
           <HostContent
-            host={host}
             party={party}
             token={token}
             onCreated={setParty}
@@ -80,7 +79,6 @@ export function HostPage() {
 }
 
 type HostContentProps = {
-  host: Host;
   party: Party | null;
   token: string;
   onCreated: (party: Party) => void;
@@ -88,15 +86,11 @@ type HostContentProps = {
   onUnauthorized: () => void;
 };
 
-function HostContent({ host, party, token, onCreated, onEnded, onUnauthorized }: HostContentProps) {
+function HostContent({ party, token, onCreated, onEnded, onUnauthorized }: HostContentProps) {
   if (party) {
     return (
       <HostParty party={party} token={token} onEnded={onEnded} onUnauthorized={onUnauthorized} />
     );
-  }
-
-  if (!host.premium) {
-    return <p role="alert">Para tocar músicas pela Jukebox Hub você precisa do Spotify Premium.</p>;
   }
 
   return <CreatePartyForm token={token} onCreated={onCreated} onUnauthorized={onUnauthorized} />;

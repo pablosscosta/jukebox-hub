@@ -7,7 +7,6 @@ export const API_URL =
 export type Host = {
   id: string;
   displayName: string;
-  premium: boolean;
 };
 
 export type Device = {
