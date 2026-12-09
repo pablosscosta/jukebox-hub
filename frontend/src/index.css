@@ -322,6 +322,12 @@ legend {
   font-size: 0.9rem;
 }
 
+/* The song title is a paragraph too: keep it in the main text colour and size. */
+.now-playing-info .now-playing-title {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
 .now-playing-actions {
   margin-top: var(--space-3);
 }
