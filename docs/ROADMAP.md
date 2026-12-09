@@ -35,7 +35,10 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - O host só consegue entrar com o Spotify depois de marcar que aceita os termos e a política
   - O convidado vê, ao entrar na party, que entrar significa concordar com os dois
   - Os termos têm as cláusulas mínimas da Developer Policy do Spotify
-- [ ] **Atribuição**: link para o Spotify e logo junto das músicas; capas sem corte
+- [x] **Atribuição** (`feat/spotify-attribution`)
+  - O título de cada música (busca, fila e "Tocando agora") abre a música no Spotify, em nova aba
+  - O logo do Spotify (versão branca, 70 px) aparece uma vez em cada bloco com conteúdo do Spotify
+  - Capas sem corte (`object-fit: contain`) e com cantos de 4 px nas miniaturas e 8 px nas grandes
 
 ## Depois do MVP
 - [ ] Identidade visual: logo e favicon próprios (hoje o site usa o ícone padrão do Vite), usados também
