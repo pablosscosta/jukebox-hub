@@ -47,6 +47,15 @@ export function emitPartyEvent(type: string) {
   });
 }
 
+// The API refuses the live stream (too many open): every open stream fails.
+export function refusePartyStreams() {
+  act(() => {
+    openStreams().forEach((source) => {
+      source.refuse();
+    });
+  });
+}
+
 export function openStreams() {
   return FakeEventSource.instances.filter((source) => !source.closed);
 }
