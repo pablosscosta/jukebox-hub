@@ -9,6 +9,7 @@ Rails.application.routes.draw do
   delete "auth/token", to: "auth/tokens#destroy"
 
   get "me", to: "me#show"
+  delete "me", to: "me#destroy"
   get "me/devices", to: "me/devices#index"
   get "me/party", to: "me/party#show"
 

@@ -64,4 +64,11 @@ RSpec.describe CheckPlaybackJob do
 
     expect(a_request(:get, SpotifyHelpers::PLAYER_URL)).not_to have_been_made
   end
+
+  it "does nothing once the host disconnected and the party is gone" do
+    party.host.destroy!
+
+    expect { check }.not_to raise_error
+    expect(a_request(:get, SpotifyHelpers::PLAYER_URL)).not_to have_been_made
+  end
 end

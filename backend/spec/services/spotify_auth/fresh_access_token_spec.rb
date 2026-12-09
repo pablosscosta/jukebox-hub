@@ -26,12 +26,24 @@ RSpec.describe SpotifyAuth::FreshAccessToken do
       expect(host.reload.refresh_token).to eq("old-refresh")
     end
 
-    it "logs the host out when Spotify access was revoked" do
+    it "asks for a new login when another request deleted the host meanwhile" do
+      Host.where(id: host.id).delete_all
+
+      expect { described_class.call(host) }.to raise_error(SpotifyAuth::ReauthenticationRequired)
+    end
+
+    it "deletes the host's data when Spotify access was revoked or the refresh token expired" do
       HostToken.issue!(host:, kind: :access)
+      create(:party, host:)
       stub_spotify_token({ "error" => "invalid_grant" }, status: 400)
 
       expect { described_class.call(host) }.to raise_error(SpotifyAuth::ReauthenticationRequired)
-      expect(host.host_tokens).to be_empty
+      expect(Host.exists?(host.id)).to be(false)
+      expect([HostToken.count, Party.count]).to eq([0, 0])
     end
+  end
+
+  it "asks for a new login when the host no longer exists" do
+    expect { described_class.call(nil) }.to raise_error(SpotifyAuth::ReauthenticationRequired)
   end
 end
