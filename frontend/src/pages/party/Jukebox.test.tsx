@@ -241,7 +241,9 @@ describe('Jukebox', () => {
 
   describe('attribution to Spotify', () => {
     function expectSpotifyLink(container: HTMLElement, title: string, trackId: string) {
-      const link = within(container).getByRole('link', { name: `Abrir ${title} no Spotify` });
+      const link = within(container).getByRole('link', {
+        name: `Abrir ${title} no Spotify (abre em nova aba)`,
+      });
       expect(link).toHaveAttribute('href', `https://open.spotify.com/track/${trackId}`);
       expect(link).toHaveAttribute('target', '_blank');
     }
@@ -261,6 +263,19 @@ describe('Jukebox', () => {
       const upNext = screen.getByRole('region', { name: /Próximas/ });
       expectSpotifyLink(upNext, 'Wave', 'wave');
       expect(within(upNext).getByRole('img', { name: 'Spotify' })).toBeInTheDocument();
+    });
+
+    it("links the host's own Spotify song back to Spotify too", async () => {
+      openJoinedParty({
+        [`GET ${partyPath}/queue`]: queue([], {
+          externalTrack: { ...wave, startedAt: '2026-11-24T18:00:00Z' },
+          playbackState: 'external',
+        }),
+      });
+
+      const nowPlaying = await screen.findByRole('region', { name: 'Tocando agora' });
+      expectSpotifyLink(nowPlaying, 'Wave', 'wave');
+      expect(within(nowPlaying).getByRole('img', { name: 'Spotify' })).toBeInTheDocument();
     });
 
     it('links the search results back to Spotify, with its logo', async () => {

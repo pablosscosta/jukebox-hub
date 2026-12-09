@@ -604,8 +604,10 @@ form .hint a {
   text-decoration: underline;
 }
 
-/* Clear space around the logo: half the icon's height, as the brand guidelines ask. */
+/* Clear space around the logo: at least half the icon's height (~9.5px), as the brand
+   guidelines ask. */
 .spotify-logo {
   display: block;
-  margin: var(--space-2) 0;
+  /* Margin, not padding: with border-box, padding would shrink the logo below 70px. */
+  margin: 10px 10px 10px 0;
 }

@@ -11,7 +11,7 @@ export function SpotifyTrackLink({ trackId, title, children }: Props) {
       href={spotifyTrackUrl(trackId)}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Abrir ${title} no Spotify`}
+      aria-label={`Abrir ${title} no Spotify (abre em nova aba)`}
     >
       {children}
     </a>
