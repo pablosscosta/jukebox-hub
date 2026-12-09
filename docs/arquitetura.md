@@ -21,7 +21,10 @@ Segue as convenções do Rails, sem camadas extras:
 - `app/clients/spotify`: cliente HTTP da Spotify Web API, isolado para ser substituído nos testes.
 - `app/jobs`: tarefas em background com Solid Queue, no mesmo Postgres e rodando dentro do Puma:
   `CheckPlaybackJob` avança a fila; `ExpirePartiesJob` (a cada 10 min) encerra parties vencidas;
-  `DeleteEndedPartiesJob` (a cada hora) apaga os dados de parties encerradas há mais de 24 h.
+  `DeleteEndedPartiesJob` (a cada hora) apaga os dados de parties encerradas há mais de 24 h;
+  `DeleteInactiveHostsJob` (todo dia) apaga hosts sem uso há mais de 6 meses e tokens de login vencidos.
+- Logs: nomes e buscas digitados (`displayName`, `name`, `q`) saem como `[FILTERED]`, como diz a
+  política de privacidade.
 - Dados do host: "Desconectar Spotify" (`DELETE /me`, `Hosts::Disconnect`) apaga na hora o host e tudo
   que é dele, como pede a Developer Policy do Spotify. O mesmo acontece quando o Spotify responde
   `invalid_grant` ao renovar o token (acesso revogado ou refresh token com mais de 6 meses).
