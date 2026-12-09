@@ -1,12 +1,35 @@
-import { Navigate } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router';
 import { spotifyLoginUrl } from '../api/client';
 import { getHostToken } from '../auth/hostToken';
 
+// Where Spotify users remove an app's access on their side.
+const SPOTIFY_APPS_URL = 'https://www.spotify.com/account/apps/';
+
 export function HomePage() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  // Read once: the state is then cleared, so a reload doesn't show the notice again.
+  const [disconnected] = useState(
+    () => (location.state as { disconnected?: boolean } | null)?.disconnected === true,
+  );
+
+  useEffect(() => {
+    if (disconnected) void navigate('.', { replace: true, state: null });
+  }, [disconnected, navigate]);
+
   if (getHostToken()) return <Navigate to="/host" replace />;
 
   return (
     <main className="hero">
+      {disconnected && (
+        <p role="status" className="notice">
+          Sua conta do Spotify foi desconectada. Seus dados foram apagados da Jukebox Hub.{' '}
+          <a href={SPOTIFY_APPS_URL} target="_blank" rel="noreferrer">
+            Remover o acesso no Spotify também (abre em nova aba)
+          </a>
+        </p>
+      )}
       <h1>Jukebox Hub</h1>
       <p>Crie uma festa e deixe seus convidados escolherem a próxima música.</p>
       <a className="button button-primary" href={spotifyLoginUrl}>

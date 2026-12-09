@@ -104,6 +104,84 @@ describe('HostPage', () => {
     );
   });
 
+  describe('disconnecting the Spotify account', () => {
+    const routes = {
+      'GET /me': { status: 200, body: host },
+      ...partyRoutes,
+      'GET /me/party': { status: 200, body: party },
+    };
+
+    async function askToDisconnect() {
+      await userEvent.click(await screen.findByRole('button', { name: 'Desconectar Spotify' }));
+    }
+
+    it('deletes the data after confirming and explains how to remove access on Spotify', async () => {
+      const fetchMock = mockApi({ ...routes, 'DELETE /me': { status: 204 } });
+      renderAt('/host');
+
+      await askToDisconnect();
+      expect(screen.getByText(/apaga todos os seus dados da Jukebox Hub/)).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Sim, desconectar' }));
+
+      expect(await screen.findByRole('status')).toHaveTextContent('Seus dados foram apagados');
+      expect(screen.getByRole('link', { name: /Remover o acesso no Spotify/ })).toHaveAttribute(
+        'href',
+        'https://www.spotify.com/account/apps/',
+      );
+      expect(getHostToken()).toBeNull();
+      expect(fetchMock).toHaveBeenCalledWith(
+        'http://127.0.0.1:3000/me',
+        expect.objectContaining({ method: 'DELETE' }),
+      );
+    });
+
+    it('moves the keyboard focus to the safe option when asking to confirm', async () => {
+      mockApi(routes);
+      renderAt('/host');
+
+      await askToDisconnect();
+
+      expect(screen.getByRole('button', { name: 'Cancelar' })).toHaveFocus();
+    });
+
+    it('does nothing when the host cancels', async () => {
+      const fetchMock = mockApi(routes);
+      renderAt('/host');
+
+      await askToDisconnect();
+      await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
+      expect(screen.getByRole('button', { name: 'Desconectar Spotify' })).toBeInTheDocument();
+      const deletes = fetchMock.mock.calls.filter(([, init]) => init?.method === 'DELETE');
+      expect(deletes).toHaveLength(0);
+    });
+
+    it('keeps the host logged in and says so when the API fails', async () => {
+      mockApi({ ...routes, 'DELETE /me': { status: 500 } });
+      renderAt('/host');
+
+      await askToDisconnect();
+      await userEvent.click(screen.getByRole('button', { name: 'Sim, desconectar' }));
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'Não conseguimos desconectar sua conta',
+      );
+      expect(getHostToken()).toBe('host-token');
+      expect(screen.getByRole('heading', { name: 'Olá, Pablo!' })).toBeInTheDocument();
+    });
+
+    it('goes back to the home page when the login already expired', async () => {
+      mockApi({ ...routes, 'DELETE /me': { status: 401 } });
+      renderAt('/host');
+
+      await askToDisconnect();
+      await userEvent.click(screen.getByRole('button', { name: 'Sim, desconectar' }));
+
+      expect(await screen.findByRole('link', { name: 'Entrar com Spotify' })).toBeInTheDocument();
+      expect(getHostToken()).toBeNull();
+    });
+  });
+
   describe('when a party is running', () => {
     it('shows the party with its invite link', async () => {
       mockApi({

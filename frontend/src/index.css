@@ -509,3 +509,32 @@ legend {
   margin-top: calc(-1 * var(--space-4));
   margin-bottom: var(--space-6);
 }
+
+/* "Sua conta": kept at the end of the host page, away from the party controls. */
+.account-section {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.account-section h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* Confirmation shown on the home page after an action, such as disconnecting the account. */
+.notice {
+  max-width: 40rem;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.notice a {
+  color: var(--accent);
+}

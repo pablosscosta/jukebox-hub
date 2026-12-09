@@ -133,6 +133,11 @@ export function logout(token: string) {
   return request<undefined>('/auth/token', { method: 'DELETE' }, token);
 }
 
+// Disconnects the Spotify account and deletes all of the host's data.
+export function disconnectAccount(token: string) {
+  return request<undefined>('/me', { method: 'DELETE' }, token);
+}
+
 export function getDevices(token: string) {
   return request<Device[]>('/me/devices', {}, token);
 }
