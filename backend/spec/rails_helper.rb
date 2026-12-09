@@ -24,4 +24,6 @@ RSpec.configure do |config|
 
   # Jobs enqueued by one example must not leak into the next one's expectations.
   config.before { ActiveJob::Base.queue_adapter.enqueued_jobs.clear }
+  # Rate limit counters live in memory: each example starts with none.
+  config.before { RateLimited::STORE.clear }
 end

@@ -2,10 +2,13 @@
 # the host's Spotify token.
 class SearchesController < ApplicationController
   include PartyScoped
+  include RateLimited
 
   QUERY_MAX_LENGTH = 100
 
   before_action :require_open_party, :authenticate_participant!
+  # Every search spends the Spotify quota of the developer account, shared by all parties.
+  limit_rate to: 20, by: -> { current_participant.id }, only: :show
 
   # GET /parties/:party_id/search?q=
   def show

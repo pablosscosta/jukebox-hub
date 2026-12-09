@@ -1,7 +1,10 @@
 module Auth
   # Turns the one-time login code into the host's access token, and logs out.
   class TokensController < ApplicationController
+    include RateLimited
+
     before_action :authenticate_host!, only: :destroy
+    limit_rate to: 10, by: -> { request.remote_ip }, only: :create
 
     # POST /auth/token  { "code": "..." }
     def create

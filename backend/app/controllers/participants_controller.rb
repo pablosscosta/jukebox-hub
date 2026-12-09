@@ -1,7 +1,10 @@
 class ParticipantsController < ApplicationController
   include PartyScoped
+  include RateLimited
 
   before_action :require_open_party, :authenticate_participant!, only: :me
+  # Joining needs no token, so the IP is all there is. Guests at a party share it: the limit has room.
+  limit_rate to: 30, by: -> { request.remote_ip }, only: :create
 
   rescue_from Participants::Join::PartyFull do
     render_error("party_full", "Essa party já está cheia.", status: :unprocessable_content)
