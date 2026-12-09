@@ -5,6 +5,12 @@ class PlaybacksController < ApplicationController
 
   before_action :require_open_party, :authenticate_participant!, :require_host!
 
+  rescue_from Spotify::PlaybackForbiddenError do
+    render_error("playback_forbidden",
+                 "O Spotify não deixou tocar nesta conta. Tocar pela Jukebox Hub exige Spotify Premium.",
+                 status: :forbidden)
+  end
+
   # POST /parties/:party_id/playback/next
   # Skips the song that is playing. Sends the id of the song the host saw playing, so a double click
   # doesn't skip two songs.

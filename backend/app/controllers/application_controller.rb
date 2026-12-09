@@ -41,7 +41,7 @@ class ApplicationController < ActionController::API
   end
 
   def host_json(host)
-    { id: host.id.to_s, displayName: host.display_name, premium: host.premium? }
+    { id: host.id.to_s, displayName: host.display_name }
   end
 
   def render_party_not_found

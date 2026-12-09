@@ -8,11 +8,6 @@ class Host < ApplicationRecord
   validates :spotify_user_id, presence: true, uniqueness: true
   validates :access_token, :refresh_token, :token_expires_at, presence: true
 
-  # Controlling playback through the Spotify API requires Premium.
-  def premium?
-    product == "premium"
-  end
-
   # The party the host is running now. An active party past its expiration doesn't count:
   # it just hasn't been closed yet.
   def current_party

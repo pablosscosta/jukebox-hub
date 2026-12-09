@@ -46,6 +46,7 @@ module Spotify
       request("PUT", "/me/player/play", { device_id: }, json: { uris: ["spotify:track:#{track_id}"] })
     rescue Error => e
       raise DeviceNotFoundError.new("Device #{device_id} not found", status: e.status) if e.status == 404
+      raise PlaybackForbiddenError.new("Spotify refused to play (403)", status: e.status) if e.status == 403
 
       raise
     end

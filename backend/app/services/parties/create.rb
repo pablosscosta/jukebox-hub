@@ -1,8 +1,6 @@
 module Parties
   # Starts a party for the host on one of their Spotify devices.
   class Create
-    class PremiumRequired < StandardError; end
-
     # The device isn't among the host's controllable devices anymore (Spotify was closed on
     # it, or the id is made up).
     class DeviceUnavailable < StandardError; end
@@ -26,8 +24,6 @@ module Parties
     end
 
     def call
-      raise PremiumRequired unless @host.premium?
-
       end_expired_parties
       raise ActivePartyExists, @host.current_party if @host.current_party
 

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { getHostToken, saveHostToken } from '../auth/hostToken';
 import { mockApi, renderAt } from '../test/utils';
 
-const host = { id: '1', displayName: 'Pablo', premium: true };
+const host = { id: '1', displayName: 'Pablo' };
 const noParty = { status: 404, body: { error: { code: 'no_active_party', message: 'x' } } };
 const party = {
   id: 'party-1',
@@ -257,6 +257,22 @@ describe('HostPage', () => {
 
         expect(await screen.findByRole('alert')).toHaveTextContent(message);
       });
+
+      it('explains when Spotify refuses to play on the host account', async () => {
+        const message =
+          'O Spotify não deixou tocar nesta conta. Tocar pela Jukebox Hub exige Spotify Premium.';
+        openHostParty({
+          'GET /parties/party-1/queue': queueWith({ playbackState: 'idle' }),
+          'POST /parties/party-1/playback/start': {
+            status: 403,
+            body: { error: { code: 'playback_forbidden', message } },
+          },
+        });
+
+        await userEvent.click(await screen.findByRole('button', { name: 'Tocar' }));
+
+        expect(await screen.findByRole('alert')).toHaveTextContent(message);
+      });
     });
 
     describe('ending the party', () => {
@@ -428,16 +444,17 @@ describe('HostPage', () => {
       expect(deviceCalls).toHaveLength(2);
     });
 
-    it('tells a host without Premium why they cannot create a party', async () => {
+    it('lets the host create a party without knowing their Spotify plan', async () => {
       mockApi({
-        'GET /me': { status: 200, body: { ...host, premium: false } },
+        'GET /me': { status: 200, body: host },
         'GET /me/party': noParty,
+        'GET /me/devices': { status: 200, body: [notebook] },
       });
 
       renderAt('/host');
 
-      expect(await screen.findByRole('alert')).toHaveTextContent('Spotify Premium');
-      expect(screen.queryByRole('button', { name: 'Criar party' })).not.toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'Criar party' })).toBeInTheDocument();
+      expect(screen.queryByText(/Spotify Premium/)).not.toBeInTheDocument();
     });
   });
 });

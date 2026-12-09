@@ -36,7 +36,6 @@ O login é feito por navegação no navegador (não por `fetch`):
 ### Parties
 - `POST /parties`: cria uma party. Só o host. Body `{ "name": "...", "deviceId": "..." }`, com o
   `deviceId` vindo de `GET /me/devices`. Devolve `201` com a `Party`. Erros:
-  - `403 premium_required`: o host não tem Spotify Premium.
   - `409 active_party_exists`: o host já tem uma party ativa; a resposta traz também `party` (a atual).
   - `422 device_unavailable`: o device não está mais aberto (ou não é do host).
   - `422 invalid_party`: nome vazio ou com mais de 60 caracteres.
@@ -76,8 +75,10 @@ Uma música adicionada a uma fila parada começa a tocar na hora. Abrir a fila t
 Spotify está tocando, no máximo uma vez a cada 20 s por party ([ADR 0008](adr/0008-avanco-da-fila.md)).
 
 ### Playback ✅
-Só o host (`403 forbidden` para convidado). As duas respondem `204`, ou `422 device_unavailable` se o
-Spotify não está aberto no device da party.
+Só o host (`403 forbidden` para convidado). As duas respondem `204`, `422 device_unavailable` se o
+Spotify não está aberto no device da party, ou `403 playback_forbidden` se o Spotify recusou tocar na
+conta do host (o mais provável é a conta não ser Premium). Esse erro só aparece nesses botões: quando
+uma música adicionada a uma fila parada não consegue tocar pelo mesmo motivo, ela só fica pendente.
 
 - `POST /parties/{id}/playback/next`: pula a música que está tocando e toca a próxima da fila. Com a
   música do host tocando, volta para a fila.
@@ -95,8 +96,7 @@ Spotify não está aberto no device da party.
 ```json
 {
   "id": "string",
-  "displayName": "string",
-  "premium": true
+  "displayName": "string"
 }
 ```
 

@@ -116,11 +116,18 @@ RSpec.describe Spotify::ApiClient do
         .to raise_error(Spotify::DeviceNotFoundError)
     end
 
-    it "raises Spotify::Error for other failures" do
+    it "raises PlaybackForbiddenError when Spotify refuses to play for this account" do
       stub_spotify_play(status: 403)
 
       expect { client.play(device_id: "device-1", track_id: SpotifyHelpers::TRACK_ID) }
-        .to raise_error(Spotify::Error) { |error| expect(error).not_to be_a(Spotify::DeviceNotFoundError) }
+        .to raise_error(Spotify::PlaybackForbiddenError)
+    end
+
+    it "raises Spotify::Error for other failures" do
+      stub_spotify_play(status: 500)
+
+      expect { client.play(device_id: "device-1", track_id: SpotifyHelpers::TRACK_ID) }
+        .to raise_error(Spotify::Error) { |error| expect(error.class).to eq(Spotify::Error) }
     end
   end
 

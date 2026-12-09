@@ -5,7 +5,7 @@ export const PARTY_ID = 'demo';
 export const HOST_TOKEN = 'demo-host-token';
 export const GUEST_TOKEN = 'demo-guest-token';
 
-export const host = { id: 'host-lucas', displayName: 'Lucas', premium: true };
+export const host = { id: 'host-lucas', displayName: 'Lucas' };
 
 export const participants = {
   host: { id: 'p-lucas', displayName: 'Lucas', role: 'host', joinedAt: '2026-11-28T18:00:00Z' },

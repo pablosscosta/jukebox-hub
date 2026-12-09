@@ -18,11 +18,8 @@ RSpec.describe Parties::Create do
                                      status: "active")
   end
 
-  it "requires Spotify Premium" do
-    host.update!(product: "free")
-
-    expect { create_party }.to raise_error(described_class::PremiumRequired)
-    expect(Party.count).to eq(0)
+  it "creates the party even though Spotify no longer says the host's plan" do
+    expect(create_party).to be_persisted
   end
 
   it "rejects a device the host doesn't have open" do

@@ -66,5 +66,16 @@ RSpec.describe "Playback" do
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body.dig("error", "code")).to eq("device_unavailable")
     end
+
+    it "answers 403 when Spotify refuses to play for the host's account" do
+      stub_spotify_play(status: 403)
+      song = create(:queue_item, participant: ana)
+
+      post_as("start")
+
+      expect(response).to have_http_status(:forbidden)
+      expect(response.parsed_body.dig("error", "code")).to eq("playback_forbidden")
+      expect(song.reload).to be_pending
+    end
   end
 end

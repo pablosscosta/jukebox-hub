@@ -16,7 +16,7 @@ describe('HomePage', () => {
   it('sends a logged-in host straight to their page', async () => {
     saveHostToken('host-token');
     mockApi({
-      'GET /me': { status: 200, body: { id: '1', displayName: 'Pablo', premium: true } },
+      'GET /me': { status: 200, body: { id: '1', displayName: 'Pablo' } },
       'GET /me/party': {
         status: 200,
         body: {

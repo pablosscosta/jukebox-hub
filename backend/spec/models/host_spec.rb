@@ -20,14 +20,6 @@ RSpec.describe Host do
     end
   end
 
-  describe "#premium?" do
-    it "is true only for the Premium plan" do
-      expect(build(:host, product: "premium")).to be_premium
-      expect(build(:host, product: "free")).not_to be_premium
-      expect(build(:host, product: nil)).not_to be_premium
-    end
-  end
-
   describe "#current_party" do
     let(:host) { create(:host) }
 

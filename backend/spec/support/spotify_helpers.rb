@@ -22,8 +22,8 @@ module SpotifyHelpers
     stub_request(:post, TOKEN_URL).to_return(status:, body: body.to_json, headers: json_headers)
   end
 
-  def stub_spotify_me(body = { "id" => "spotify-user-1", "display_name" => "Pablo", "product" => "premium" },
-                      status: 200)
+  # Since February 2026 the profile no longer says the user's plan ("product").
+  def stub_spotify_me(body = { "id" => "spotify-user-1", "display_name" => "Pablo" }, status: 200)
     stub_request(:get, ME_URL).to_return(status:, body: body.to_json, headers: json_headers)
   end
 
@@ -45,7 +45,7 @@ module SpotifyHelpers
   end
 
   def stub_spotify_play(status: 204)
-    body = status == 204 ? "" : { "error" => { "status" => status, "message" => "Device not found" } }.to_json
+    body = status == 204 ? "" : { "error" => { "status" => status, "message" => "Spotify error" } }.to_json
     stub_request(:put, PLAY_URL).with(query: hash_including({})).to_return(status:, body:, headers: json_headers)
   end
 
