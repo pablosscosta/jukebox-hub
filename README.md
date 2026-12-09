@@ -209,6 +209,9 @@ do MVP entra com seus testes.
 - **Login no backend + token Bearer**: o client secret e os tokens do Spotify nunca vão ao navegador, e
   o frontend usa um token próprio da API, sem cookies entre domínios.
   ([ADR 0006](docs/adr/0006-autenticacao-do-host.md))
+- **Desconectar apaga na hora**: o Spotify pede que os dados sumam em até 5 dias depois de desconectar.
+  Apagar na hora, com cascade no banco, é mais simples que um job e vale também quando o Spotify
+  recusa o refresh token. ([ADR 0010](docs/adr/0010-desconectar-apaga-na-hora.md))
 - **Hospedagem gratuita com limites assumidos**: Render com a API em Docker e o Solid Queue em modo
   `async` para caber em 512 MB; a API dorme sem acessos e o banco expira em 30 dias, o que combina com
   a party efêmera. ([ADR 0009](docs/adr/0009-hospedagem-render.md), [ADR 0002](docs/adr/0002-postgresql-party-efemera.md))

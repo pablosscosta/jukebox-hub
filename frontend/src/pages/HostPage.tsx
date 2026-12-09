@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from 'react-router';
 import { ApiError, getCurrentParty, getMe, logout, type Host, type Party } from '../api/client';
 import { clearHostToken, getHostToken } from '../auth/hostToken';
 import { CreatePartyForm } from './host/CreatePartyForm';
+import { DisconnectAccount } from './host/DisconnectAccount';
 import { HostParty } from './host/HostParty';
 import { Loading } from '../components/Loading';
 
@@ -32,6 +33,11 @@ export function HostPage() {
         else setError('Não conseguimos carregar seus dados. Tente recarregar a página.');
       });
   }, [token, goHome]);
+
+  function handleDisconnected() {
+    clearHostToken();
+    void navigate('/', { replace: true, state: { disconnected: true } });
+  }
 
   async function handleLogout() {
     if (token) {
@@ -68,6 +74,11 @@ export function HostPage() {
             onEnded={() => {
               setParty(null);
             }}
+            onUnauthorized={goHome}
+          />
+          <DisconnectAccount
+            token={token}
+            onDisconnected={handleDisconnected}
             onUnauthorized={goHome}
           />
         </>

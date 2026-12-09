@@ -22,6 +22,17 @@
 - [x] **Acabamento visual**: tema escuro com verde, "Tocando agora" com capa e progresso, layout pensado
   para o celular e botões com alvo de toque de 44 px
 
+## Termos do Spotify (prazo: 07/01/2027)
+A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR para cada parte:
+- [x] **Desconectar a conta e apagar os dados** (`feat/disconnect-account`)
+  - Um botão visível na página do host apaga na hora todos os dados do host
+  - A party ativa é encerrada antes, e os convidados com a tela aberta veem que ela acabou
+  - O token antigo deixa de funcionar
+  - Acesso revogado no Spotify (ou refresh token vencido) também apaga os dados
+  - O host recebe o link para tirar o acesso também do lado do Spotify
+- [ ] **Política de privacidade e termo de uso**: host aceita antes de entrar; convidado vê o aviso
+- [ ] **Atribuição**: link para o Spotify e logo junto das músicas; capas sem corte
+
 ## Depois do MVP
 - [ ] Identidade visual: logo e favicon próprios (hoje o site usa o ícone padrão do Vite), usados também
   no README e no link compartilhado (Open Graph). As cores e o tema escuro já estão definidos.

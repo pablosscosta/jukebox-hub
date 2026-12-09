@@ -22,6 +22,9 @@ Segue as convenções do Rails, sem camadas extras:
 - `app/jobs`: tarefas em background com Solid Queue, no mesmo Postgres e rodando dentro do Puma:
   `CheckPlaybackJob` avança a fila; `ExpirePartiesJob` (a cada 10 min) encerra parties vencidas;
   `DeleteEndedPartiesJob` (a cada hora) apaga os dados de parties encerradas há mais de 24 h.
+- Dados do host: "Desconectar Spotify" (`DELETE /me`, `Hosts::Disconnect`) apaga na hora o host e tudo
+  que é dele, como pede a Developer Policy do Spotify. O mesmo acontece quando o Spotify responde
+  `invalid_grant` ao renovar o token (acesso revogado ou refresh token com mais de 6 meses).
 - Tempo real: `PartyEvents` publica um aviso com `NOTIFY` a cada mudança, e um `LISTEN` por processo
   repassa aos streams SSE abertos (`EventsController`).
 
@@ -45,6 +48,7 @@ Segue as convenções do Rails, sem camadas extras:
 | Fila | Limite de 5 esperando e ordem justa calculada | [0007](adr/0007-fila-justa.md) |
 | Avanço da fila | Job agendado que confere o Spotify antes de agir | [0008](adr/0008-avanco-da-fila.md) |
 | Hospedagem | Render gratuito, API em Docker | [0009](adr/0009-hospedagem-render.md) |
+| Dados do host | Desconectar apaga na hora; `invalid_grant` também | [0010](adr/0010-desconectar-apaga-na-hora.md) |
 
 ## Restrições conhecidas
 - O Spotify não aceita `localhost` em redirect URIs, só `127.0.0.1`. Por isso, em dev, o host usa

@@ -28,6 +28,9 @@ O login é feito por navegação no navegador (não por `fetch`):
   O código vale 1 minuto e só funciona uma vez; senão, `401` com `invalid_login_code`.
 - `DELETE /auth/token`: logout; o token deixa de funcionar. `204`.
 - `GET /me`: o host logado (`Host`).
+- `DELETE /me`: desconecta a conta do Spotify e apaga todos os dados do host (tokens, parties,
+  convidados e filas). A party ativa é encerrada antes, e as telas abertas recebem `party_ended`.
+  `204`, inclusive quando o acesso ao Spotify já tinha sido revogado; `401` sem token válido.
 - `GET /me/party`: a party ativa do host (`Party`), ou `404` com `no_active_party`.
 - `GET /me/devices`: devices em que o Spotify do host está aberto agora (`Device[]`, pode vir vazia).
   Devices restritos, que não aceitam comandos pela API, ficam de fora. Se o Spotify falhar, `502` com

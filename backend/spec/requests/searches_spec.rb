@@ -75,6 +75,7 @@ RSpec.describe "GET /parties/:id/search" do
 
     expect(response).to have_http_status(:service_unavailable)
     expect(response.parsed_body.dig("error", "code")).to eq("host_spotify_disconnected")
+    expect(response.parsed_body.dig("error", "message")).to include("a party foi encerrada")
   end
 
   it "answers 502 when Spotify fails" do
