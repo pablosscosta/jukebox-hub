@@ -30,7 +30,11 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - O token antigo deixa de funcionar
   - Acesso revogado no Spotify (ou refresh token vencido) também apaga os dados
   - O host recebe o link para tirar o acesso também do lado do Spotify
-- [ ] **Política de privacidade e termo de uso**: host aceita antes de entrar; convidado vê o aviso
+- [x] **Política de privacidade e termo de uso** (`feat/legal-pages`)
+  - Páginas `/privacidade` e `/termos`, com link no rodapé de todas as telas
+  - O host só consegue entrar com o Spotify depois de marcar que aceita os termos e a política
+  - O convidado vê, ao entrar na party, que entrar significa concordar com os dois
+  - Os termos têm as cláusulas mínimas da Developer Policy do Spotify
 - [ ] **Atribuição**: link para o Spotify e logo junto das músicas; capas sem corte
 
 ## Depois do MVP

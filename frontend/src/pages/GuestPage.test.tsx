@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getParticipantToken, saveParticipantToken } from '../auth/participantToken';
 import { mockApi, renderAt } from '../test/utils';
@@ -64,7 +64,12 @@ describe('GuestPage', () => {
     });
     renderAt(`/p/${partyId}`);
 
-    await userEvent.click(await screen.findByRole('button', { name: 'Entrar na party' }));
+    const notice = await screen.findByText(/Ao entrar, você concorda com os/);
+    expect(within(notice).getByRole('link', { name: 'Termos de uso' })).toHaveAttribute(
+      'href',
+      '/termos',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar na party' }));
 
     expect(await screen.findByText('Você entrou como Convidado 3.')).toBeInTheDocument();
     expect(lastPostBody(fetchMock)).toEqual({ displayName: '' });

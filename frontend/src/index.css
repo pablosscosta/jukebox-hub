@@ -538,3 +538,47 @@ legend {
 .notice a {
   color: var(--accent);
 }
+
+/* ---------- Legal pages, consent and footer ---------- */
+
+.legal h2 {
+  margin-top: var(--space-8);
+  font-size: 1.125rem;
+}
+
+.legal li + li {
+  margin-top: var(--space-2);
+}
+
+.legal a,
+.consent a,
+.site-footer a,
+form .hint a {
+  color: var(--accent);
+}
+
+/* "Li e aceito..." above the login button: checkbox and text side by side, centered on the hero. */
+.consent {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 26rem;
+  margin: var(--space-4) auto var(--space-4);
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.consent input {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-4) var(--space-8);
+  font-size: 0.875rem;
+}

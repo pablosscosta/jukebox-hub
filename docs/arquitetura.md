@@ -21,7 +21,10 @@ Segue as convenções do Rails, sem camadas extras:
 - `app/clients/spotify`: cliente HTTP da Spotify Web API, isolado para ser substituído nos testes.
 - `app/jobs`: tarefas em background com Solid Queue, no mesmo Postgres e rodando dentro do Puma:
   `CheckPlaybackJob` avança a fila; `ExpirePartiesJob` (a cada 10 min) encerra parties vencidas;
-  `DeleteEndedPartiesJob` (a cada hora) apaga os dados de parties encerradas há mais de 24 h.
+  `DeleteEndedPartiesJob` (a cada hora) apaga os dados de parties encerradas há mais de 24 h;
+  `DeleteInactiveHostsJob` (todo dia) apaga hosts sem uso há mais de 6 meses e tokens de login vencidos.
+- Logs: nomes e buscas digitados (`displayName`, `name`, `q`) saem como `[FILTERED]`, como diz a
+  política de privacidade.
 - Dados do host: "Desconectar Spotify" (`DELETE /me`, `Hosts::Disconnect`) apaga na hora o host e tudo
   que é dele, como pede a Developer Policy do Spotify. O mesmo acontece quando o Spotify responde
   `invalid_grant` ao renovar o token (acesso revogado ou refresh token com mais de 6 meses).
@@ -49,6 +52,7 @@ Segue as convenções do Rails, sem camadas extras:
 | Avanço da fila | Job agendado que confere o Spotify antes de agir | [0008](adr/0008-avanco-da-fila.md) |
 | Hospedagem | Render gratuito, API em Docker | [0009](adr/0009-hospedagem-render.md) |
 | Dados do host | Desconectar apaga na hora; `invalid_grant` também | [0010](adr/0010-desconectar-apaga-na-hora.md) |
+| Termos e privacidade | Páginas no frontend; aceite do host só na interface | [0011](adr/0011-aceite-dos-termos-no-frontend.md) |
 
 ## Restrições conhecidas
 - O Spotify não aceita `localhost` em redirect URIs, só `127.0.0.1`. Por isso, em dev, o host usa

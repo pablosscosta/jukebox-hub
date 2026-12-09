@@ -6,6 +6,9 @@ default: &default
   delete_ended_parties:
     class: DeleteEndedPartiesJob
     schedule: every hour
+  delete_inactive_hosts:
+    class: DeleteInactiveHostsJob
+    schedule: every day at 4am
 
 development:
   <<: *default

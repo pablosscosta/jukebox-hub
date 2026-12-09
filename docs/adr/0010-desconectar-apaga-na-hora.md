@@ -35,3 +35,6 @@ do Spotify e as parties no banco.
 - Depois de 6 meses o host precisa entrar de novo e começa do zero, o que combina com parties
   efêmeras ([ADR 0002](0002-postgresql-party-efemera.md)).
 - Qualquer tabela nova ligada ao host precisa de chave estrangeira com cascade, senão sobra dado.
+- Um host que só some, sem desconectar, não dispara o `invalid_grant`: para ele, o
+  `DeleteInactiveHostsJob` apaga os dados depois de 6 meses sem uso (o que a política de privacidade
+  promete).

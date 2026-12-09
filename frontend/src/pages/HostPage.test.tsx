@@ -60,7 +60,7 @@ describe('HostPage', () => {
 
     renderAt('/host');
 
-    expect(screen.getByRole('link', { name: 'Entrar com Spotify' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Entrar com Spotify' })).toBeInTheDocument();
   });
 
   it('forgets an expired token and goes back to the home page', async () => {
@@ -71,7 +71,7 @@ describe('HostPage', () => {
 
     renderAt('/host');
 
-    expect(await screen.findByRole('link', { name: 'Entrar com Spotify' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Entrar com Spotify' })).toBeInTheDocument();
     expect(getHostToken()).toBeNull();
   });
 
@@ -86,7 +86,7 @@ describe('HostPage', () => {
 
     await userEvent.click(await screen.findByRole('button', { name: 'Sair' }));
 
-    expect(await screen.findByRole('link', { name: 'Entrar com Spotify' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Entrar com Spotify' })).toBeInTheDocument();
     expect(getHostToken()).toBeNull();
     expect(fetchMock).toHaveBeenCalledWith(
       'http://127.0.0.1:3000/auth/token',
@@ -177,7 +177,7 @@ describe('HostPage', () => {
       await askToDisconnect();
       await userEvent.click(screen.getByRole('button', { name: 'Sim, desconectar' }));
 
-      expect(await screen.findByRole('link', { name: 'Entrar com Spotify' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'Entrar com Spotify' })).toBeInTheDocument();
       expect(getHostToken()).toBeNull();
     });
   });
