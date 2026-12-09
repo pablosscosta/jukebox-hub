@@ -43,4 +43,13 @@ RSpec.describe PartyEvents::Listener do
 
     expect(listener.instance_variable_get(:@stopped)).to be(true)
   end
+
+  it "counts the streams open in this process, across parties" do
+    first = listener.subscribe("party-1")
+    listener.subscribe("party-2")
+    expect(listener.open_streams).to eq(2)
+
+    listener.unsubscribe("party-1", first)
+    expect(listener.open_streams).to eq(1)
+  end
 end

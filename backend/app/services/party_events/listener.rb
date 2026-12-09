@@ -30,6 +30,11 @@ module PartyEvents
       @stopped = true
     end
 
+    # How many SSE streams this process is serving now: each one holds a Puma thread.
+    def open_streams
+      @mutex.synchronize { @streams.sum { |_party_id, queues| queues.size } }
+    end
+
     def unsubscribe(party_id, queue)
       @mutex.synchronize do
         @streams[party_id].delete(queue)

@@ -41,4 +41,12 @@ RSpec.describe Participants::Join do
   it "rejects a name that is too long" do
     expect { described_class.call(party:, display_name: "a" * 41) }.to raise_error(ActiveRecord::RecordInvalid)
   end
+
+  it "doesn't let anyone join a full party" do
+    stub_const("Participants::Join::MAX_PARTICIPANTS", 1)
+    described_class.call(party:, display_name: "Ana")
+
+    expect { described_class.call(party:, display_name: "Bruno") }.to raise_error(described_class::PartyFull)
+    expect(party.participants.count).to eq(1)
+  end
 end

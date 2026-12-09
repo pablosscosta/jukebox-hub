@@ -3,6 +3,10 @@ class ParticipantsController < ApplicationController
 
   before_action :require_open_party, :authenticate_participant!, only: :me
 
+  rescue_from Participants::Join::PartyFull do
+    render_error("party_full", "Essa party já está cheia.", status: :unprocessable_content)
+  end
+
   rescue_from Participants::Join::PartyClosed do
     render_party_ended
   end
