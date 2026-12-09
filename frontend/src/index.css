@@ -292,7 +292,8 @@ legend {
   gap: var(--space-4);
 }
 
-.now-playing img,
+/* The cover only: the Spotify logo in the same card keeps its own size. */
+.now-playing-cover,
 .now-playing .cover-placeholder {
   flex-shrink: 0;
   width: 96px;
@@ -333,13 +334,17 @@ legend {
     text-align: center;
   }
 
-  .now-playing img,
+  .now-playing-cover,
   .now-playing .cover-placeholder {
     width: 100%;
     max-width: 18rem;
     height: auto;
     aspect-ratio: 1;
     margin: 0 auto;
+  }
+
+  .now-playing .spotify-logo {
+    margin-inline: auto;
   }
 }
 

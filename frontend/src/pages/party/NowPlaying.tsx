@@ -72,7 +72,7 @@ function Song({ track, startedAt, detail, tag, action }: SongProps) {
   return (
     <div className="now-playing">
       {track.imageUrl ? (
-        <img src={track.imageUrl} alt="" width={96} height={96} />
+        <img className="now-playing-cover" src={track.imageUrl} alt="" width={96} height={96} />
       ) : (
         <span className="cover-placeholder" aria-hidden="true" />
       )}
