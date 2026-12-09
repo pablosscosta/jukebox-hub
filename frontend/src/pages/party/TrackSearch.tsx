@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ApiError, addToQueue, searchTracks, type Track } from '../../api/client';
+import { SpotifyLogo } from '../../components/SpotifyLogo';
 import { TrackInfo } from './TrackInfo';
 
 const QUERY_MAX_LENGTH = 100;
@@ -124,6 +125,7 @@ export function TrackSearch({
       )}
 
       {results?.length === 0 && <p className="hint">Nenhuma música encontrada.</p>}
+      {results && results.length > 0 && <SpotifyLogo />}
       {results && results.length > 0 && (
         <ul className="tracks" aria-label="Resultados da busca">
           {results.map((track) => {

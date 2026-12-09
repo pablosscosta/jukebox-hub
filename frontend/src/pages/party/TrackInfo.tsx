@@ -1,4 +1,5 @@
 import type { Track } from '../../api/client';
+import { SpotifyTrackLink } from '../../components/SpotifyTrackLink';
 
 type Props = { track: Track; detail?: string; tag?: string };
 
@@ -12,7 +13,11 @@ export function TrackInfo({ track, detail, tag }: Props) {
         <span className="track-cover-placeholder" aria-hidden="true" />
       )}
       <span>
-        <strong>{track.title}</strong>
+        <strong>
+          <SpotifyTrackLink trackId={track.trackId} title={track.title}>
+            {track.title}
+          </SpotifyTrackLink>
+        </strong>
         {tag && <span className="tag">{tag}</span>}
         <br />
         <small>

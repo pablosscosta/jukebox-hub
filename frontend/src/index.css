@@ -292,14 +292,16 @@ legend {
   gap: var(--space-4);
 }
 
-.now-playing img,
+/* The cover only: the Spotify logo in the same card keeps its own size. */
+.now-playing-cover,
 .now-playing .cover-placeholder {
   flex-shrink: 0;
   width: 96px;
   height: 96px;
   border-radius: var(--radius);
   background: var(--surface-raised);
-  object-fit: cover;
+  /* Spotify's guidelines: cover art is never cropped. */
+  object-fit: contain;
 }
 
 .now-playing-info {
@@ -320,6 +322,12 @@ legend {
   font-size: 0.9rem;
 }
 
+/* The song title is a paragraph too: keep it in the main text colour and size. */
+.now-playing-info .now-playing-title {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
 .now-playing-actions {
   margin-top: var(--space-3);
 }
@@ -332,13 +340,17 @@ legend {
     text-align: center;
   }
 
-  .now-playing img,
+  .now-playing-cover,
   .now-playing .cover-placeholder {
     width: 100%;
     max-width: 18rem;
     height: auto;
     aspect-ratio: 1;
     margin: 0 auto;
+  }
+
+  .now-playing .spotify-logo {
+    margin-inline: auto;
   }
 }
 
@@ -401,8 +413,10 @@ legend {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  /* Spotify's guidelines: 4px corners on small artwork, 8px on large. */
+  border-radius: 4px;
   background: var(--surface-raised);
+  object-fit: contain;
 }
 
 .track-info > span {
@@ -581,4 +595,25 @@ form .hint a {
   gap: var(--space-6);
   padding: var(--space-6) var(--space-4) var(--space-8);
   font-size: 0.875rem;
+}
+
+/* ---------- Attribution to Spotify ---------- */
+
+/* Song titles link to Spotify: same look as the text, underlined on hover and focus. */
+.track-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.track-link:hover,
+.track-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* Clear space around the logo: at least half the icon's height (~9.5px), as the brand
+   guidelines ask. */
+.spotify-logo {
+  display: block;
+  /* Margin, not padding: with border-box, padding would shrink the logo below 70px. */
+  margin: 10px 10px 10px 0;
 }
