@@ -18,3 +18,4 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido, as alternati
 | [0012](0012-limites-de-uso.md) | Limites de uso: streams, requisições e convidados |
 | [0013](0013-cobertura-de-testes-no-ci.md) | Cobertura de testes medida no CI, com piso de 70% |
 | [0014](0014-pool-de-conexoes.md) | Pool de conexões com o banco: `DB_POOL=30` no Render |
+| [0015](0015-remover-plano-do-host.md) | Apagar a coluna do plano do Spotify (`hosts.product`) em dois deploys |

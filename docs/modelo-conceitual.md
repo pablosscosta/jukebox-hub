@@ -15,8 +15,6 @@ Quem entra com a conta do Spotify e cria parties. A música toca na conta dele.
 - **id**: identificador único
 - **spotifyUserId**: usuário Spotify (único: logar de novo atualiza o mesmo host)
 - **displayName**: nome exibido no Spotify
-- **product**: plano do Spotify. Não é mais preenchido: o Spotify tirou esse campo do perfil em 2026.
-  Quem exige Premium é o próprio Spotify, ao tocar.
 - **tokens do Spotify**: access e refresh token, guardados criptografados, mais a data de expiração do
   access token. Quando ele expira, a API renova sozinha com o refresh token.
 

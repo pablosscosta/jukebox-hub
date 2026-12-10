@@ -12,6 +12,17 @@ RSpec.describe Host do
     end
   end
 
+  describe "Spotify plan column" do
+    it "is left out of inserts, so dropping it can't break a running process" do
+      inserts = []
+      collect = ->(*, payload) { inserts << payload[:sql] if payload[:sql].start_with?("INSERT INTO \"hosts\"") }
+
+      ActiveSupport::Notifications.subscribed(collect, "sql.active_record") { create(:host) }
+
+      expect(inserts.sole).not_to include('"product"')
+    end
+  end
+
   describe "validations" do
     it "does not allow two hosts with the same Spotify user" do
       create(:host, spotify_user_id: "same")
