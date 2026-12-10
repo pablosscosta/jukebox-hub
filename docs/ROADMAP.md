@@ -70,8 +70,12 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
     (a coluna volta vazia)
 
 ## Depois do MVP
-- [ ] Identidade visual: logo e favicon próprios (hoje o site usa o ícone padrão do Vite), usados também
-  no README e no link compartilhado (Open Graph). As cores e o tema escuro já estão definidos.
+- [ ] **Identidade e apresentação**, neutra em relação aos serviços de streaming
+  ([marca](marca.md), [ADR 0016](adr/0016-identidade-visual.md))
+  - [x] Guia de marca: posicionamento, tom de voz, paleta âmbar, Bricolage Grotesque + Inter e o logo
+    do arco de jukebox
+  - [ ] Aplicar no app: tokens de cor e fonte, favicon, prévia de link (Open Graph) e demo regravada
+  - [ ] Landing page em `/`: o que é, como funciona, como foi feito e por quê, com acesso ao app
 - [ ] Votação para pular faixa
 - [ ] Busca de faixas com cache
 - [ ] Histórico de parties do host
