@@ -60,9 +60,10 @@ Segue as convenções do Rails, sem camadas extras:
   frontend e API em `127.0.0.1`. Para testar o convite pelo celular, os dois também escutam no IP do
   notebook no Wi-Fi, e o link de convite usa esse IP (`INVITE_ORIGIN`).
 - A Spotify Web API só permite controlar o playback de contas **Premium**, mas desde 2026 não diz mais o
-  plano da conta (o campo `product` saiu do perfil). Por isso a API não checa o plano antes: quando o
-  Spotify recusa tocar (`403`), o host vê `playback_forbidden`, com uma mensagem que cita o Premium como
-  causa provável. Apps em modo de desenvolvimento aceitam apenas usuários cadastrados no painel do Spotify.
+  plano da conta. Por isso a API não checa nem guarda o plano
+  ([ADR 0015](adr/0015-remover-plano-do-host.md)): quando o Spotify recusa tocar (`403`), o host vê
+  `playback_forbidden`, com uma mensagem que cita o Premium como causa provável. Apps em modo de
+  desenvolvimento aceitam apenas usuários cadastrados no painel do Spotify.
 - A Spotify Web API não avisa quando uma música acaba ou quando o host dá play pelo app do Spotify: a
   jukebox precisa perguntar. Por isso o avanço é por job agendado que confere antes de agir
   ([ADR 0008](adr/0008-avanco-da-fila.md)).
