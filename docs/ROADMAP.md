@@ -63,7 +63,7 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - Corpo do 429 fora do formato documentado continua sendo tratado como rate limit
   - `DB_POOL` cabe no pior caso de um processo e fica abaixo do limite do Postgres gratuito, mesmo
     com dois processos durante um deploy (ADR 0014)
-- [ ] **Apagar o plano do Spotify do host** (ADR 0015)
+- [x] **Apagar o plano do Spotify do host** (ADR 0015)
   - A coluna `hosts.product` não é usada desde que o Spotify tirou o plano do perfil
   - 1º deploy (`chore/ignore-hosts-product`): o model ignora a coluna e para de gravá-la
   - 2º deploy (`chore/drop-hosts-product`): a migração apaga a coluna e volta com `db:rollback`
