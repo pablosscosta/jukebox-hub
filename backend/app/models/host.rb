@@ -1,9 +1,5 @@
 # The person who logs in with Spotify and runs parties. The music plays on their account.
 class Host < ApplicationRecord
-  # Unused since Spotify stopped returning the plan. Ignored before the column is dropped, so the
-  # process still running during a deploy never writes it (ADR 0015).
-  self.ignored_columns += ["product"]
-
   encrypts :access_token, :refresh_token
 
   has_many :host_tokens, dependent: :delete_all
