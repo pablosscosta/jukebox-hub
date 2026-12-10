@@ -13,5 +13,13 @@ export default defineConfig({
     environmentOptions: { jsdom: { url: 'http://127.0.0.1:5173/' } },
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Only measured with --coverage (CI). The 70% floor is a safety net, not a target (ADR 0013).
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/vite-env.d.ts'],
+      reporter: [['text', { skipFull: true }], 'text-summary', 'html'],
+      thresholds: { lines: 70, statements: 70, functions: 70, branches: 70 },
+    },
   },
 });
