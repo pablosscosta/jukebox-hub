@@ -1,8 +1,10 @@
 class QueueItemsController < ApplicationController
   include PartyScoped
+  include RateLimited
 
   before_action :require_open_party, :authenticate_participant!
   before_action :require_host!, only: :destroy
+  limit_rate to: 10, by: -> { current_participant.id }, only: :create
   # Someone opening the queue also makes the jukebox look at Spotify (see Playback::CheckIfDue).
   before_action -> { Playback::CheckIfDue.call(@party) }, only: :index
 

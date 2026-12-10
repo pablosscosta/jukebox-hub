@@ -1,7 +1,15 @@
 class ParticipantsController < ApplicationController
   include PartyScoped
+  include RateLimited
 
   before_action :require_open_party, :authenticate_participant!, only: :me
+  # Joining needs no token. Counted per party, not per IP: guests share the venue's Wi-Fi, and
+  # behind Render's proxy the client IP isn't guaranteed (ADR 0012).
+  limit_rate to: 30, by: -> { params[:party_id] }, only: :create
+
+  rescue_from Participants::Join::PartyFull do
+    render_error("party_full", "Essa party já está cheia.", status: :unprocessable_content)
+  end
 
   rescue_from Participants::Join::PartyClosed do
     render_party_ended

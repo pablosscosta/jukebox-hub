@@ -4,6 +4,11 @@ module Participants
     # The party ended or expired: it doesn't take new guests (it's read-only).
     class PartyClosed < StandardError; end
 
+    # Keeps one invite link (or a script) from filling the database. Far above a real party.
+    MAX_PARTICIPANTS = 50
+
+    class PartyFull < StandardError; end
+
     Result = Data.define(:participant, :token)
 
     def self.call(...) = new(...).call
@@ -17,7 +22,12 @@ module Participants
       raise PartyClosed unless @party.open?
 
       token = Participant.generate_token
-      participant = @party.participants.create!(display_name: name, token_digest: Participant.digest(token))
+      # The party lock makes "count, then add" a single step when many guests join at once.
+      participant = @party.with_lock do
+        raise PartyFull if @party.participants.count >= MAX_PARTICIPANTS
+
+        @party.participants.create!(display_name: name, token_digest: Participant.digest(token))
+      end
       Result.new(participant:, token:)
     end
 

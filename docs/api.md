@@ -12,6 +12,16 @@ Autenticação (ver [ADR 0006](adr/0006-autenticacao-do-host.md)):
 
 Sem token válido, a resposta é `401` com `{ "error": { "code": "unauthorized", ... } }`.
 
+Limites por minuto ([ADR 0012](adr/0012-limites-de-uso.md)): acima deles, `429 rate_limited` com o
+header `Retry-After` (segundos).
+
+| Endpoint | Conta por | Limite |
+|---|---|---|
+| `GET /parties/{id}/search` | participante (token) | 20 |
+| `POST /parties/{id}/queue` | participante (token) | 10 |
+| `POST /parties/{id}/participants` | party | 30 |
+| `POST /auth/token` | todos juntos | 60 |
+
 ## Endpoints
 
 ### Autenticação do host ✅
@@ -50,7 +60,8 @@ O login é feito por navegação no navegador (não por `fetch`):
 - `POST /parties/{id}/participants`: o convidado entra, sem login. Body `{ "displayName": "Ana" }`
   (opcional; sem nome vira "Convidado N"). Devolve `201` com
   `{ "participantToken": "...", "participant": Participant }`. Erros: `404 party_not_found`,
-  `410 party_ended` (party encerrada ou expirada) e `422 invalid_participant` (nome com mais de 40
+  `410 party_ended` (party encerrada ou expirada), `422 party_full` (a party já tem 50 participantes)
+  e `422 invalid_participant` (nome com mais de 40
   caracteres).
 - `GET /parties/{id}/participants/me`: o participante dono do token (`Participant`). Serve para quem
   volta à página conferir se o token salvo no aparelho ainda vale. Com o token do host da party,
@@ -91,7 +102,8 @@ uma música adicionada a uma fila parada não consegue tocar pelo mesmo motivo, 
 ### Eventos ✅
 - `GET /parties/{id}/events`: stream SSE (`text/event-stream`), sem token. Manda só avisos, sem dados
   (ver abaixo e [ADR 0004](adr/0004-sse-com-postgres-listen-notify.md)). `404 party_not_found` se a
-  party não existe.
+  party não existe. Com 10 streams já abertos, `503 stream_capacity` com `Retry-After: 60`: a tela
+  recarrega a fila a cada 15 s e tenta o stream de novo depois.
 
 ## DTOs
 

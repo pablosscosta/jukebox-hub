@@ -43,4 +43,27 @@ RSpec.describe PartyEvents::Listener do
 
     expect(listener.instance_variable_get(:@stopped)).to be(true)
   end
+
+  it "counts the streams open in this process, across parties" do
+    first = listener.subscribe("party-1")
+    listener.subscribe("party-2")
+    expect(listener.open_streams).to eq(2)
+
+    listener.unsubscribe("party-1", first)
+    expect(listener.open_streams).to eq(1)
+  end
+
+  it "refuses a new stream once the limit is reached" do
+    2.times { listener.try_subscribe("party-1", max: 2) }
+
+    expect(listener.try_subscribe("party-2", max: 2)).to be_nil
+    expect(listener.open_streams).to eq(2)
+  end
+
+  it "never lets a burst of connections past the limit" do
+    threads = Array.new(30) { Thread.new { listener.try_subscribe("party-1", max: 10) } }
+
+    expect(threads.map(&:value).compact.size).to eq(10)
+    expect(listener.open_streams).to eq(10)
+  end
 end

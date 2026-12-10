@@ -3,11 +3,10 @@ require "rails_helper"
 RSpec.describe PartyEvents::Stream do
   let(:queue) { Thread::Queue.new }
 
-  before { allow(PartyEvents::Listener.instance).to receive_messages(subscribe: queue, unsubscribe: nil) }
+  before { allow(PartyEvents::Listener.instance).to receive(:unsubscribe) }
 
   def stream(**)
-    described_class.new(party_id: "party-1", ended: false, heartbeat: 0.seconds, lifetime: 0.05.seconds,
-                        **)
+    described_class.new(party_id: "party-1", queue:, heartbeat: 0.seconds, lifetime: 0.05.seconds, **)
   end
 
   def chunks(body)
@@ -36,12 +35,18 @@ RSpec.describe PartyEvents::Stream do
   end
 
   it "only says the party ended when it's already over" do
-    expect(chunks(stream(ended: true))).to eq(["event: party_ended\ndata: {}\n\n"])
+    expect(chunks(stream(queue: nil))).to eq(["event: party_ended\ndata: {}\n\n"])
   end
 
-  it "stops listening when the stream ends" do
-    chunks(stream)
+  it "gives the slot back when the response closes, even if it never streamed" do
+    stream.close
 
     expect(PartyEvents::Listener.instance).to have_received(:unsubscribe).with("party-1", queue)
+  end
+
+  it "has no slot to give back when the party was already over" do
+    stream(queue: nil).close
+
+    expect(PartyEvents::Listener.instance).not_to have_received(:unsubscribe)
   end
 end

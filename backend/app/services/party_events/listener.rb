@@ -24,10 +24,26 @@ module PartyEvents
       Thread::Queue.new.tap { |queue| @mutex.synchronize { @streams[party_id] << queue } }
     end
 
+    # Like subscribe, but only while fewer than `max` streams are open; nil when full. Counting and
+    # adding happen under the same lock, so a burst of connections can't all slip past the limit.
+    def try_subscribe(party_id, max:)
+      start if @autostart
+      @mutex.synchronize do
+        next if count_streams >= max
+
+        Thread::Queue.new.tap { |queue| @streams[party_id] << queue }
+      end
+    end
+
     # Ends the LISTEN thread (within WAIT_SECONDS) and frees its connection. Used before code is
     # reloaded in development: the reloaded class starts a listener of its own.
     def stop
       @stopped = true
+    end
+
+    # How many SSE streams this process is serving now: each one holds a Puma thread.
+    def open_streams
+      @mutex.synchronize { count_streams }
     end
 
     def unsubscribe(party_id, queue)
@@ -47,6 +63,11 @@ module PartyEvents
     end
 
     private
+
+    # Call with @mutex held.
+    def count_streams
+      @streams.sum { |_party_id, queues| queues.size }
+    end
 
     def start
       @mutex.synchronize { @thread = Thread.new { listen_forever } unless @thread&.alive? }

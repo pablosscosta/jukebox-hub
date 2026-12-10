@@ -1,7 +1,13 @@
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getParticipantToken, saveParticipantToken } from '../../auth/participantToken';
-import { emitPartyEvent, mockApi, openStreams, renderAt } from '../../test/utils';
+import {
+  emitPartyEvent,
+  mockApi,
+  openStreams,
+  refusePartyStreams,
+  renderAt,
+} from '../../test/utils';
 
 // The jukebox is tested through the guest page, the way a guest uses it.
 const partyId = '3f9c0000-0000-0000-0000-000000000001';
@@ -200,6 +206,47 @@ describe('Jukebox', () => {
     emitPartyEvent('queue_changed');
 
     expect(await screen.findByRole('list', { name: 'Próximas músicas' })).toHaveTextContent('Wave');
+  });
+
+  describe('when the live stream is full', () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it('reloads the queue every 15 s and tries the live stream again after a minute', async () => {
+      const fetchMock = openJoinedParty({
+        [`GET ${partyPath}/queue`]: [queue(), queue([queueItem(ipanema, '10')])],
+      });
+      expect(await screen.findByText(/A fila está vazia/)).toBeInTheDocument();
+      vi.useFakeTimers();
+
+      refusePartyStreams();
+      await act(() => vi.advanceTimersByTimeAsync(15_000));
+
+      expect(screen.getByRole('list', { name: 'Próximas músicas' })).toHaveTextContent(
+        'Garota de Ipanema',
+      );
+      const queueCalls = () =>
+        fetchMock.mock.calls.filter(([url]) => url.endsWith('/queue')).length;
+      expect(queueCalls()).toBe(2);
+
+      await act(() => vi.advanceTimersByTimeAsync(45_000));
+      expect(openStreams()).toHaveLength(1);
+    });
+
+    it('stops polling once the live stream connects again', async () => {
+      const fetchMock = openJoinedParty({ [`GET ${partyPath}/queue`]: queue() });
+      await screen.findByText(/A fila está vazia/);
+      vi.useFakeTimers();
+
+      refusePartyStreams();
+      await act(() => vi.advanceTimersByTimeAsync(60_000));
+      emitPartyEvent('connected');
+      const callsAfterReconnect = fetchMock.mock.calls.length;
+      await act(() => vi.advanceTimersByTimeAsync(60_000));
+
+      expect(fetchMock.mock.calls.length).toBe(callsAfterReconnect);
+    });
   });
 
   it('follows the live stream of this party, without sending the token', async () => {

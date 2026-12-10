@@ -53,6 +53,7 @@ Segue as convenções do Rails, sem camadas extras:
 | Hospedagem | Render gratuito, API em Docker | [0009](adr/0009-hospedagem-render.md) |
 | Dados do host | Desconectar apaga na hora; `invalid_grant` também | [0010](adr/0010-desconectar-apaga-na-hora.md) |
 | Termos e privacidade | Páginas no frontend; aceite do host só na interface | [0011](adr/0011-aceite-dos-termos-no-frontend.md) |
+| Limites de uso | Teto de streams SSE, rate limit por participante e por IP, 50 por party | [0012](adr/0012-limites-de-uso.md) |
 
 ## Restrições conhecidas
 - O Spotify não aceita `localhost` em redirect URIs, só `127.0.0.1`. Por isso, em dev, o host usa

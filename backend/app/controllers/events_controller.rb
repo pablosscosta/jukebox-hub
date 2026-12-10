@@ -18,16 +18,31 @@ class EventsController < ApplicationController
   # finish, so an open stream holds new requests until it closes.
   HEARTBEAT = Rails.env.development? ? 5.seconds : 15.seconds
   MAX_LIFETIME = Rails.env.development? ? 10.seconds : 5.minutes
+  # Each open stream holds one of Puma's threads (16 on Render). Above this, the screen gets a 503
+  # and reloads the queue now and then instead, so searches, the queue and /up keep their threads.
+  # The slot is taken here, atomically, and given back when the response closes (PartyEvents::Stream).
+  MAX_STREAMS = 10
+  RETRY_AFTER = 1.minute
 
   def show
+    # A party that is over is answered right away and holds no slot.
+    queue = (PartyEvents::Listener.instance.try_subscribe(@party.id, max: MAX_STREAMS) if @party.open?)
+    return render_stream_capacity if @party.open? && queue.nil?
+
     prepare_stream_headers
     self.response_body = PartyEvents::Stream.new(
-      party_id: @party.id, ended: !@party.open?, heartbeat: HEARTBEAT, lifetime: MAX_LIFETIME,
+      party_id: @party.id, queue:, heartbeat: HEARTBEAT, lifetime: MAX_LIFETIME,
       on_heartbeat: -> { check_spotify_if_due(@party.id) }
     )
   end
 
   private
+
+  def render_stream_capacity
+    response.headers["Retry-After"] = RETRY_AFTER.to_i.to_s
+    render_error("stream_capacity", "Muitas telas ao vivo agora. A fila atualiza a cada poucos segundos.",
+                 status: :service_unavailable)
+  end
 
   def prepare_stream_headers
     response.headers["Content-Type"] = "text/event-stream"
