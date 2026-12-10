@@ -4,7 +4,9 @@ module Auth
     include RateLimited
 
     before_action :authenticate_host!, only: :destroy
-    limit_rate to: 10, by: -> { request.remote_ip }, only: :create
+    # The login code has 256 random bits and lives for 1 minute, so guessing it is hopeless: this is
+    # only a ceiling against loops, shared by everyone (no reliable client IP behind Render's proxy).
+    limit_rate to: 60, by: -> { "everyone" }, only: :create
 
     # POST /auth/token  { "code": "..." }
     def create

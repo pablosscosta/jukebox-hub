@@ -56,6 +56,20 @@ RSpec.describe "Rate limits" do
   end
 
   describe "adding songs" do
+    def add(token) = post("/parties/#{party.id}/queue", params: { trackId: "missing" }, headers: auth(token), as: :json)
+
+    before { stub_spotify_track(nil, status: 404) }
+
+    it "doesn't share the limit between guests on the same Wi-Fi" do
+      ana = token_for("Ana")
+      bruno = token_for("Bruno")
+      10.times { add(ana) }
+
+      add(bruno)
+
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+
     it "allows 10 additions a minute per participant" do
       ana = token_for("Ana")
       # Each try fails fast (unknown track) but still counts: the limit is about requests.
@@ -70,12 +84,22 @@ RSpec.describe "Rate limits" do
   end
 
   describe "joining a party" do
-    it "allows 30 joins a minute per IP" do
-      30.times { post "/parties/#{party.id}/participants", params: { displayName: "" }, as: :json }
+    def join(party) = post("/parties/#{party.id}/participants", params: { displayName: "" }, as: :json)
+
+    it "allows 30 joins a minute per party" do
+      30.times { join(party) }
       expect(response).to have_http_status(:created)
 
-      post "/parties/#{party.id}/participants", params: { displayName: "" }, as: :json
+      join(party)
       expect_rate_limited
+    end
+
+    it "counts each party on its own" do
+      30.times { join(party) }
+
+      join(create(:party))
+
+      expect(response).to have_http_status(:created)
     end
 
     it "says when the party is full" do
@@ -89,8 +113,8 @@ RSpec.describe "Rate limits" do
   end
 
   describe "trading the login code" do
-    it "allows 10 tries a minute per IP" do
-      10.times { post "/auth/token", params: { code: "made-up" }, as: :json }
+    it "allows 60 tries a minute in total" do
+      60.times { post "/auth/token", params: { code: "made-up" }, as: :json }
       expect(response).to have_http_status(:unauthorized)
 
       post "/auth/token", params: { code: "made-up" }, as: :json
