@@ -67,7 +67,8 @@ Segue as convenções do Rails, sem camadas extras:
   jukebox precisa perguntar. Por isso o avanço é por job agendado que confere antes de agir
   ([ADR 0008](adr/0008-avanco-da-fila.md)).
 - Cada stream SSE aberto ocupa uma thread do Puma (mas não uma conexão do banco). O Puma roda com 32
-  threads (`PUMA_MAX_THREADS`) e o pool do banco é separado (`DB_POOL`). Em desenvolvimento, editar o
+  threads (`PUMA_MAX_THREADS`; 16 no Render) e o pool do banco é separado (`DB_POOL`; 30 no Render,
+  pela conta da [ADR 0014](adr/0014-pool-de-conexoes.md)). Em desenvolvimento, editar o
   código com streams abertos atrasa as requisições até o stream fechar (no máximo 10 s em dev).
 
 ## Deploy

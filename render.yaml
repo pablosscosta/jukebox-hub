@@ -26,8 +26,10 @@ services:
         value: async
       - key: PUMA_MAX_THREADS
         value: "16"
+      # Puma (16) + Solid Queue (~12) in one process, plus a margin. The free database accepts 100
+      # connections. The count is in docs/adr/0014-pool-de-conexoes.md.
       - key: DB_POOL
-        value: "10"
+        value: "30"
       # The frontend's address (https://...onrender.com), also used for the invite link.
       - key: FRONTEND_ORIGIN
         sync: false
