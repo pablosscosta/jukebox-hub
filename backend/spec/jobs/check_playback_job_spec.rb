@@ -65,6 +65,52 @@ RSpec.describe CheckPlaybackJob do
     expect(a_request(:get, SpotifyHelpers::PLAYER_URL)).not_to have_been_made
   end
 
+  context "when Spotify answers 429" do
+    it "tries again after the time Spotify asked for" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::PLAYER_URL, retry_after: 42)
+
+      freeze_time do
+        check
+
+        expect(described_class).to have_been_enqueued.with(party.id, watch_key, false).at(42.seconds.from_now)
+      end
+    end
+
+    it "waits the usual 15 s when Spotify doesn't say how long" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::PLAYER_URL, retry_after: nil)
+
+      freeze_time do
+        check
+
+        expect(described_class).to have_been_enqueued.at(15.seconds.from_now)
+      end
+    end
+
+    it "doesn't try again when the app's quota ran out" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::PLAYER_URL, retry_after: 3600, reason: "QUOTA_EXCEEDED")
+
+      expect { check }.not_to raise_error
+      expect(described_class).not_to have_been_enqueued
+    end
+
+    it "gives up after 4 attempts" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::PLAYER_URL)
+      job = described_class.new(party.id, watch_key, false)
+      job.executions = 3
+
+      expect { job.perform_now }.not_to raise_error
+      expect(described_class).not_to have_been_enqueued
+    end
+  end
+
+  it "still retries other Spotify failures (about 15 s later, with jitter)" do
+    stub_request(:get, SpotifyHelpers::PLAYER_URL).to_return(status: 500, body: "")
+
+    check
+
+    expect(described_class).to have_been_enqueued.with(party.id, watch_key, false)
+  end
+
   it "does nothing once the host disconnected and the party is gone" do
     party.host.destroy!
 

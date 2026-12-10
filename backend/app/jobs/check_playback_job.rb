@@ -8,8 +8,22 @@ class CheckPlaybackJob < ApplicationJob
   # A paused song may stay paused for a while: look again later, without calling Spotify too often.
   PAUSED_RECHECK = 30.seconds
 
-  retry_on Spotify::Error, wait: 15.seconds, attempts: 4
+  RETRY_WAIT = 15.seconds
+  ATTEMPTS = 4
+
+  retry_on Spotify::Error, wait: RETRY_WAIT, attempts: ATTEMPTS
   discard_on SpotifyAuth::ReauthenticationRequired
+
+  # Declared after retry_on Spotify::Error so it wins for 429s (see Spotify::RateLimitedError).
+  rescue_from Spotify::RateLimitedError do |error|
+    if error.quota_exceeded? || executions >= ATTEMPTS
+      # Stop: the screens still look at Spotify now and then (Playback::CheckIfDue) and pick it up.
+      Rails.logger.warn("[playback] giving up on #{arguments.first} after a 429 " \
+                        "(quota_exceeded: #{error.quota_exceeded?}, attempt #{executions})")
+    else
+      retry_job(wait: error.retry_after&.seconds || RETRY_WAIT)
+    end
+  end
 
   def self.schedule_for(item)
     schedule(item.party_id, "item:#{item.id}", wait: item.duration_ms.fdiv(1000).seconds - ENDING_WINDOW)
