@@ -33,6 +33,8 @@ export function usePartyEvents(partyId: string, handlers: Handlers) {
 
     const fallBackToPolling = () => {
       pollTimer ??= setInterval(onChange, POLL_MS);
+      // One retry at a time, even if the browser reports the failure twice.
+      clearTimeout(retryTimer);
       retryTimer = setTimeout(open, RETRY_STREAM_MS);
     };
 
