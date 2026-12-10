@@ -4,7 +4,8 @@ default: &default
   adapter: postgresql
   encoding: unicode
   # Requests hold a connection only while they query, and live streams hold none. Solid Queue (inside
-  # Puma) and the events listener need a few of their own.
+  # Puma) needs a few of its own; the events listener opens one outside the pool. The production
+  # count is in docs/adr/0014-pool-de-conexoes.md.
   max_connections: <%= ENV.fetch("DB_POOL", 10) %>
   host: <%= ENV.fetch("DATABASE_HOST", nil) %>
   port: <%= ENV.fetch("DATABASE_PORT", 5432) %>

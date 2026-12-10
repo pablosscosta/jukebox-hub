@@ -86,4 +86,33 @@ RSpec.describe "GET /parties/:id/search" do
     expect(response).to have_http_status(:bad_gateway)
     expect(response.parsed_body.dig("error", "code")).to eq("spotify_unavailable")
   end
+
+  it "answers 503 with Retry-After when Spotify asks the app to slow down" do
+    stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: 7)
+
+    search
+
+    expect(response).to have_http_status(:service_unavailable)
+    expect(response.headers["Retry-After"]).to eq("7")
+    expect(response.parsed_body.dig("error", "code")).to eq("spotify_rate_limited")
+  end
+
+  it "answers 503 spotify_quota_exceeded when the app's Spotify quota ran out" do
+    stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: 3600, reason: "QUOTA_EXCEEDED")
+
+    search
+
+    expect(response).to have_http_status(:service_unavailable)
+    expect(response.headers["Retry-After"]).to eq("3600")
+    expect(response.parsed_body.dig("error", "code")).to eq("spotify_quota_exceeded")
+  end
+
+  it "answers 503 without Retry-After when Spotify didn't say how long" do
+    stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: nil)
+
+    search
+
+    expect(response).to have_http_status(:service_unavailable)
+    expect(response.headers["Retry-After"]).to be_nil
+  end
 end

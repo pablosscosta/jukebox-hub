@@ -80,6 +80,15 @@ RSpec.describe Spotify::AccountsClient do
     end
   end
 
+  describe "429 from Spotify" do
+    it "raises RateLimitedError, not an invalid grant" do
+      stub_spotify_rate_limit(:post, SpotifyHelpers::TOKEN_URL, retry_after: 5)
+
+      expect { client.refresh(refresh_token: "old-refresh") }
+        .to raise_error(Spotify::RateLimitedError) { |error| expect(error.retry_after).to eq(5) }
+    end
+  end
+
   describe "configuration" do
     it "fails clearly when the Spotify env vars are missing" do
       original = ENV.delete("SPOTIFY_CLIENT_SECRET")

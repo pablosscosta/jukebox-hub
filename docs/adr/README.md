@@ -17,3 +17,4 @@ Cada arquivo registra uma decisão: o contexto, o que foi decidido, as alternati
 | [0011](0011-aceite-dos-termos-no-frontend.md) | Aceite dos termos só no frontend |
 | [0012](0012-limites-de-uso.md) | Limites de uso: streams, requisições e convidados |
 | [0013](0013-cobertura-de-testes-no-ci.md) | Cobertura de testes medida no CI, com piso de 70% |
+| [0014](0014-pool-de-conexoes.md) | Pool de conexões com o banco: `DB_POOL=30` no Render |
