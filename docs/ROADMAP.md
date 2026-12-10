@@ -47,7 +47,8 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - Quem não consegue o stream recarrega a fila a cada 15 s e tenta o stream de novo depois de 1 min
   - Busca (20/min) e adicionar música (10/min) limitadas por participante, não por IP: numa festa
     todos estão no mesmo Wi-Fi
-  - Entrar na party (30/min) e trocar o código de login (10/min) limitados por IP
+  - Entrar na party limitado a 30/min por party, e trocar o código de login a 60/min no total, sem
+    depender do IP do cliente (que o proxy do Render pode esconder)
   - No máximo 50 participantes por party (`422 party_full`)
 
 ## Depois do MVP

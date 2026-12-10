@@ -15,18 +15,25 @@ Numa festa, todos os convidados estão no mesmo Wi-Fi e chegam com o mesmo IP.
 ## Decisão
 - **Teto de 10 streams SSE** no processo. Acima disso, `503 stream_capacity` com `Retry-After: 60`.
   A tela recusada recarrega a fila a cada 15 s e tenta o stream de novo depois de 1 minuto. O teto
-  deixa 6 threads para o resto da API. A conta é feita antes de o stream se inscrever, então uma
-  rajada pode passar do teto por um ou dois streams.
+  deixa 6 threads para o resto da API. A vaga é reservada no controller (contar e registrar sob o
+  mesmo lock, `Listener#try_subscribe`), então nem uma rajada passa do teto. Ela é devolvida no
+  `close` da resposta, que o Puma sempre chama. Party encerrada responde na hora, sem ocupar vaga.
 - **Limites por minuto com o `rate_limit` do Rails 8**, sem dependência nova, respondendo
   `429 rate_limited` com `Retry-After`:
   - por participante (token): busca 20, adicionar música 10;
-  - por IP, só onde não há token: entrar na party 30, trocar o código de login 10.
+  - onde não há token, sem usar o IP: entrar na party 30 **por party**; trocar o código de login,
+    um teto de 60 para todos (o código tem 256 bits e vale 1 minuto, então adivinhar não é o risco).
+- **Por que não por IP:** numa festa todos estão no mesmo Wi-Fi, e a documentação do Render não diz
+  como ele repassa o IP do cliente. Se o `request.remote_ip` devolvesse o IP do proxy, um limite por
+  IP viraria global.
+- Pedidos com token inválido são recusados (401) antes do limite e não entram na conta.
 - Os contadores ficam num `MemoryStore` próprio (`RateLimited::STORE`): com um processo só, não há
   o que compartilhar, e o `Rails.cache` continua livre.
 - **No máximo 50 participantes por party**, conferido no `Participants::Join` sob o lock da party.
 
 ## Alternativas
-- **Limitar tudo por IP:** mais simples, mas bloquearia uma festa inteira no mesmo Wi-Fi.
+- **Limitar tudo por IP:** mais simples, mas bloquearia uma festa inteira no mesmo Wi-Fi, e depende
+  de o Render entregar o IP real (não documentado).
 - **Mais threads no Puma (24):** mais gente ao vivo, mas com mais memória nos 512 MB do plano
   gratuito, sem medição para garantir.
 - **Tirar o SSE do pool do Puma** (servidor assíncrono ou serviço separado): resolve na raiz, mas é

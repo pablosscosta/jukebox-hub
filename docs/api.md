@@ -19,8 +19,8 @@ header `Retry-After` (segundos).
 |---|---|---|
 | `GET /parties/{id}/search` | participante (token) | 20 |
 | `POST /parties/{id}/queue` | participante (token) | 10 |
-| `POST /parties/{id}/participants` | IP | 30 |
-| `POST /auth/token` | IP | 10 |
+| `POST /parties/{id}/participants` | party | 30 |
+| `POST /auth/token` | todos juntos | 60 |
 
 ## Endpoints
 
