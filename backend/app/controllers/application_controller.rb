@@ -11,6 +11,21 @@ class ApplicationController < ActionController::API
                  status: :bad_gateway)
   end
 
+  # Declared after Spotify::Error so it wins for 429s. It's Spotify asking the whole app to slow
+  # down, not this client: 503 with Retry-After, not 429.
+  rescue_from Spotify::RateLimitedError do |error|
+    Rails.logger.warn("[spotify] rate limited (quota_exceeded: #{error.quota_exceeded?}, " \
+                      "retry_after: #{error.retry_after.inspect})")
+    response.headers["Retry-After"] = error.retry_after.to_s if error.retry_after
+    if error.quota_exceeded?
+      render_error("spotify_quota_exceeded", "O Spotify limitou o uso da Jukebox Hub por enquanto. Tente mais tarde.",
+                   status: :service_unavailable)
+    else
+      render_error("spotify_rate_limited", "O Spotify pediu uma pausa. Tente de novo em instantes.",
+                   status: :service_unavailable)
+    end
+  end
+
   private
 
   # Spotify Web API client acting as a host (the logged-in one by default), with a token that is

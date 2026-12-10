@@ -64,6 +64,15 @@ module SpotifyHelpers
     end
   end
 
+  # A 429 as the Spotify docs describe it: Retry-After in seconds, and error.reason only when the
+  # app's quota ran out. Made-up values, never a real response.
+  def stub_spotify_rate_limit(method, url, retry_after: 7, reason: nil)
+    error = { "status" => 429, "message" => "Too many requests", "reason" => reason }.compact
+    headers = json_headers.merge("Retry-After" => retry_after&.to_s).compact
+    stub_request(method, url).with(query: hash_including({}))
+                             .to_return(status: 429, body: { "error" => error }.to_json, headers:)
+  end
+
   # A track as the Spotify API describes it (only the fields the jukebox reads, plus a few more).
   def spotify_track(**overrides)
     {

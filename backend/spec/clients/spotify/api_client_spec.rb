@@ -123,6 +123,13 @@ RSpec.describe Spotify::ApiClient do
         .to raise_error(Spotify::PlaybackForbiddenError)
     end
 
+    it "raises RateLimitedError on a 429, not a playback error" do
+      stub_spotify_rate_limit(:put, SpotifyHelpers::PLAY_URL)
+
+      expect { client.play(device_id: "device-1", track_id: SpotifyHelpers::TRACK_ID) }
+        .to raise_error(Spotify::RateLimitedError)
+    end
+
     it "raises Spotify::Error for other failures" do
       stub_spotify_play(status: 500)
 
@@ -142,6 +149,39 @@ RSpec.describe Spotify::ApiClient do
       stub_spotify_playback
 
       expect(client.playback).to be_nil
+    end
+  end
+
+  describe "429 from Spotify" do
+    it "is a short rate limit, with how long to wait, when Spotify gives no reason" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: 7)
+
+      expect { client.search_tracks("ipanema") }.to raise_error(Spotify::RateLimitedError) { |error|
+        expect(error).to have_attributes(status: 429, retry_after: 7, quota_exceeded?: false)
+      }
+    end
+
+    it "says the quota ran out when the reason is QUOTA_EXCEEDED" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: 3600, reason: "QUOTA_EXCEEDED")
+
+      expect { client.search_tracks("ipanema") }.to raise_error(Spotify::RateLimitedError) { |error|
+        expect(error).to have_attributes(retry_after: 3600, quota_exceeded?: true)
+      }
+    end
+
+    it "still is a rate limit without Retry-After or a JSON body" do
+      stub_request(:get, SpotifyHelpers::ME_URL).to_return(status: 429, body: "Too many requests")
+
+      expect { client.me }.to raise_error(Spotify::RateLimitedError) { |error|
+        expect(error).to have_attributes(retry_after: nil, quota_exceeded?: false)
+      }
+    end
+
+    it "ignores a Retry-After of zero, so callers fall back to their own wait" do
+      stub_spotify_rate_limit(:get, SpotifyHelpers::SEARCH_URL, retry_after: 0)
+
+      expect { client.search_tracks("ipanema") }
+        .to raise_error(Spotify::RateLimitedError) { |error| expect(error.retry_after).to be_nil }
     end
   end
 

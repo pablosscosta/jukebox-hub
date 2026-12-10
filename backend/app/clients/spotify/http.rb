@@ -18,8 +18,29 @@ module Spotify
         request.body = json.to_json
       end
 
-      response = perform(uri, request)
-      [response.code.to_i, parse_json(response.body)]
+      read(perform(uri, request))
+    end
+
+    def read(response)
+      status = response.code.to_i
+      raise rate_limited(response) if status == 429
+
+      [status, parse_json(response.body)]
+    end
+
+    # 429: Retry-After (seconds) comes in a header and the reason, when there is one, in error.reason.
+    def rate_limited(response)
+      seconds = Integer(response["Retry-After"], exception: false)
+      retry_after = seconds if seconds&.positive?
+      RateLimitedError.new(retry_after:, reason: rate_limit_reason(response.body))
+    end
+
+    # A body that isn't the documented JSON is still a rate limit, just without a reason.
+    def rate_limit_reason(body)
+      error = JSON.parse(body.to_s)["error"]
+      error["reason"] if error.is_a?(Hash)
+    rescue JSON::ParserError, TypeError, NoMethodError
+      nil
     end
 
     def perform(uri, request)
