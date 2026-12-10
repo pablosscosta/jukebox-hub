@@ -1,25 +1,28 @@
 module PartyEvents
   # The body of an SSE response: Puma calls #each and writes out each piece as it comes. It waits
   # for the party's notices on an in-memory queue (see Listener) and never touches the database.
+  #
+  # The controller already holds the stream's slot (queue, from Listener#try_subscribe). Puma always
+  # calls #close when the response is over, even if the phone left or #each never ran: that's where
+  # the slot is given back. Without a queue, the party is over and the stream only says so.
   class Stream
-    def initialize(party_id:, ended:, heartbeat:, lifetime:, on_heartbeat: -> {})
+    def initialize(party_id:, queue:, heartbeat:, lifetime:, on_heartbeat: -> {})
       @party_id = party_id
-      @ended = ended
+      @queue = queue
       @heartbeat = heartbeat
       @lifetime = lifetime
       @on_heartbeat = on_heartbeat
-      @listener = Listener.instance
     end
 
     def each(&)
-      return yield(event("party_ended")) if @ended
+      return yield(event("party_ended")) unless @queue
 
-      queue = @listener.subscribe(@party_id)
       yield event("connected")
-      relay(queue, &)
-    ensure
-      # Also runs when the phone leaves: writing to a closed connection stops #each with an error.
-      @listener.unsubscribe(@party_id, queue) if queue
+      relay(@queue, &)
+    end
+
+    def close
+      Listener.instance.unsubscribe(@party_id, @queue) if @queue
     end
 
     private

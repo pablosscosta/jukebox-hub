@@ -20,16 +20,18 @@ class EventsController < ApplicationController
   MAX_LIFETIME = Rails.env.development? ? 10.seconds : 5.minutes
   # Each open stream holds one of Puma's threads (16 on Render). Above this, the screen gets a 503
   # and reloads the queue now and then instead, so searches, the queue and /up keep their threads.
-  # The count is checked before the stream subscribes, so a burst may pass it by a stream or two.
+  # The slot is taken here, atomically, and given back when the response closes (PartyEvents::Stream).
   MAX_STREAMS = 10
   RETRY_AFTER = 1.minute
 
   def show
-    return render_stream_capacity if PartyEvents::Listener.instance.open_streams >= MAX_STREAMS
+    # A party that is over is answered right away and holds no slot.
+    queue = (PartyEvents::Listener.instance.try_subscribe(@party.id, max: MAX_STREAMS) if @party.open?)
+    return render_stream_capacity if @party.open? && queue.nil?
 
     prepare_stream_headers
     self.response_body = PartyEvents::Stream.new(
-      party_id: @party.id, ended: !@party.open?, heartbeat: HEARTBEAT, lifetime: MAX_LIFETIME,
+      party_id: @party.id, queue:, heartbeat: HEARTBEAT, lifetime: MAX_LIFETIME,
       on_heartbeat: -> { check_spotify_if_due(@party.id) }
     )
   end
