@@ -55,8 +55,10 @@ jobs:
       - name: Prepare database
         run: bin/rails db:prepare
 
-      - name: Tests
+      - name: Tests (coverage floor 70%)
         run: bundle exec rspec
+        env:
+          COVERAGE: "1"
 
   frontend:
     name: Frontend (lint, tests, build)
@@ -77,5 +79,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run format:check
-      - run: npm test -- --run
+      - name: Tests (coverage floor 70%)
+        run: npm test -- --run --coverage
       - run: npm run build

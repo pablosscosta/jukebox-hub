@@ -174,15 +174,17 @@ Para testar a imagem da API localmente: `docker build -t jukebox-hub-api backend
 ```bash
 # backend
 cd backend
-bundle exec rspec         # testes
-bin/rubocop               # lint
-bin/ci                    # tudo o que o CI roda (lint, segurança, testes)
+bundle exec rspec              # testes
+COVERAGE=1 bundle exec rspec   # testes com cobertura (relatório em coverage/index.html)
+bin/rubocop                    # lint
+bin/ci                         # tudo o que o CI roda (lint, segurança, testes com cobertura)
 
 # frontend
 cd frontend
-npm test -- --run         # testes
-npm run lint              # ESLint (type-checked)
-npm run format:check      # Prettier
+npm test -- --run              # testes
+npm test -- --run --coverage   # testes com cobertura (relatório em coverage/index.html)
+npm run lint                   # ESLint (type-checked)
+npm run format:check           # Prettier
 ```
 
 Os testes cobrem o login completo com o Spotify simulado pelo WebMock: troca do código, `state`
@@ -193,6 +195,11 @@ Spotify, cliques repetidos e jobs atrasados que não pulam músicas a mais); e o
 vida (avisos SSE, encerrar, expirar e apagar parties). No frontend, as telas de início, de retorno do
 login, do host e do convidado, incluindo busca, fila ao vivo e controles do host. Cada funcionalidade
 do MVP entra com seus testes.
+
+O CI mede a cobertura dos dois lados e falha se ela ficar abaixo de 70% das linhas ou dos branches.
+O piso é uma rede de segurança, não uma meta: na primeira medição (dezembro de 2026) o backend tinha
+~98% das linhas cobertas e o frontend ~97%, e nenhum teste é escrito só para subir o número
+([ADR 0013](docs/adr/0013-cobertura-de-testes-no-ci.md)).
 
 ## Decisões e aprendizados
 - **Ordem da fila calculada, não salva**: até 5 músicas esperando por pessoa e ninguém toca 3 seguidas
@@ -216,7 +223,7 @@ do MVP entra com seus testes.
   `async` para caber em 512 MB; a API dorme sem acessos e o banco expira em 30 dias, o que combina com
   a party efêmera. ([ADR 0009](docs/adr/0009-hospedagem-render.md), [ADR 0002](docs/adr/0002-postgresql-party-efemera.md))
 
-Outras decisões em [`docs/adr/`](docs/adr/): monorepo, nomes `Party`/`Participant`, RSpec + FactoryBot.
+Outras decisões em [`docs/adr/`](docs/adr/): monorepo, nomes `Party`/`Participant`, RSpec + FactoryBot, cobertura no CI.
 O TypeScript fica fixo na 6.0 porque o `typescript-eslint` ainda não suporta o TS 7.
 
 ## Próximos passos

@@ -1,3 +1,14 @@
+# Coverage is opt-in (COVERAGE=1, set by bin/ci and the CI workflow) so running a single spec file
+# locally does not fail the 70% floor. It must start before any application code is loaded.
+if ENV["COVERAGE"]
+  require "simplecov"
+
+  SimpleCov.start "rails" do
+    enable_coverage :branch
+    minimum_coverage line: 70, branch: 70
+  end
+end
+
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
     expectations.include_chain_clauses_in_custom_matcher_descriptions = true

@@ -4,6 +4,10 @@
 - [x] Monorepo com `backend/` (Rails API) e `frontend/` (React + TS)
 - [x] Lint, formatação e testes de exemplo nas duas aplicações
 - [x] CI no GitHub Actions
+- [x] **Cobertura de testes no CI** (`chore/test-coverage`)
+  - SimpleCov no backend e `@vitest/coverage-v8` no frontend
+  - O CI falha abaixo de 70% das linhas ou dos branches, em cada lado
+  - Rodar os testes no dia a dia continua sem medir cobertura (`COVERAGE=1` / `--coverage` liga)
 - [x] Documentação revisada e ADRs iniciais
 
 ## MVP
