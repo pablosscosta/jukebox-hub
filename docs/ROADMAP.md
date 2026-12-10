@@ -45,7 +45,7 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - Capas sem corte (`object-fit: contain`) e com cantos de 4 px nas miniaturas e 8 px nas grandes
 
 ## Disponibilidade
-- [ ] **Limites de uso** (`feat/availability-limits`)
+- [x] **Limites de uso** (`feat/availability-limits`)
   - No máximo 10 streams ao vivo (SSE) ao mesmo tempo; acima disso, `503 stream_capacity` com
     `Retry-After`, sobrando threads do Puma para o resto da API e para o `/up`
   - Quem não consegue o stream recarrega a fila a cada 15 s e tenta o stream de novo depois de 1 min
@@ -54,6 +54,15 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   - Entrar na party limitado a 30/min por party, e trocar o código de login a 60/min no total, sem
     depender do IP do cliente (que o proxy do Render pode esconder)
   - No máximo 50 participantes por party (`422 party_full`)
+- [ ] **429 do Spotify e pool do banco** (`fix/spotify-429-db-pool`)
+  - Um 429 do Spotify vira `503 spotify_rate_limited` com `Retry-After`, e não mais
+    `502 spotify_unavailable`
+  - 429 com `QUOTA_EXCEEDED` vira `503 spotify_quota_exceeded`
+  - O job que acompanha a música espera o `Retry-After` (ou 15 s, sem o header) e tenta até 4 vezes;
+    com a cota esgotada, para sem tentar de novo
+  - Corpo do 429 fora do formato documentado continua sendo tratado como rate limit
+  - `DB_POOL` cabe no pior caso de um processo e fica abaixo do limite do Postgres gratuito, mesmo
+    com dois processos durante um deploy (ADR 0014)
 
 ## Depois do MVP
 - [ ] Identidade visual: logo e favicon próprios (hoje o site usa o ícone padrão do Vite), usados também

@@ -22,6 +22,17 @@ header `Retry-After` (segundos).
 | `POST /parties/{id}/participants` | party | 30 |
 | `POST /auth/token` | todos juntos | 60 |
 
+Erros do Spotify, em qualquer endpoint que fala com ele:
+- `502 spotify_unavailable`: o Spotify falhou ou não respondeu.
+- `503 spotify_rate_limited`: o Spotify pediu para a Jukebox Hub fazer menos chamadas por um tempo
+  (429 do lado dele). Vem com `Retry-After` quando o Spotify diz quanto esperar.
+- `503 spotify_quota_exceeded`: acabou a cota de uso do app no Spotify. Também vem com `Retry-After`
+  quando o Spotify informa, e a espera pode ser longa.
+
+É `503`, e não `429`, porque o limite é do app inteiro no Spotify, não de quem fez a requisição. O
+job que acompanha a música tocando espera o `Retry-After` e tenta até 4 vezes. Com a cota esgotada,
+ele não tenta de novo.
+
 ## Endpoints
 
 ### Autenticação do host ✅
