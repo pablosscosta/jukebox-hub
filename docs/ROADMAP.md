@@ -70,7 +70,7 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
     (a coluna volta vazia)
 
 ## Depois do MVP
-- [ ] **Identidade e apresentação**, neutra em relação aos serviços de streaming
+- [x] **Identidade e apresentação**, neutra em relação aos serviços de streaming
   ([marca](marca.md), [ADR 0016](adr/0016-identidade-visual.md))
   - [x] Guia de marca: posicionamento, tom de voz, paleta âmbar, Bricolage Grotesque + Inter e o logo
     do arco de jukebox
@@ -85,7 +85,15 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
       com nome, frase e um recorte do produto com dados fictícios
     - Demo regravada com a marca nova
     - Logo e links do Spotify continuam como antes, sem o nosso logo colado neles
-  - [ ] Landing page em `/`: o que é, como funciona, como foi feito e por quê, com acesso ao app
+  - [x] **Landing page em `/`** (`feat/landing-page`)
+    - Explica o que é, por que existe e como funciona, sem jargão técnico; o "como foi feito" é um
+      parágrafo com link para o GitHub
+    - As limitações (Spotify Premium, conta liberada até 5, servidor que dorme, música que para quando
+      a fila acaba) ficam a um clique do botão de entrar, com "Pedir acesso" (e-mail pronto, nunca as
+      issues públicas)
+    - Vídeo da demo mudo e em loop, com botão de pausar; parado quando o sistema pede menos movimento
+    - Host logado vê a landing com "Abrir minha party"; todas as telas têm "Sobre" no rodapé
+    - Bom no celular e no desktop, com o contraste e o foco do guia
 - [ ] Votação para pular faixa
 - [ ] Busca de faixas com cache
 - [ ] Histórico de parties do host

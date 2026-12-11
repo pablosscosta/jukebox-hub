@@ -47,6 +47,9 @@ Saída em `docs/assets/`:
 | `demo-convidado.mp4`, `demo-convidado.jpg` | vídeo e poster da tela do convidado |
 | `demo.gif` | o palco em tamanho menor, para o README |
 
+Os vídeos e posters `demo` (o palco) e `demo-convidado` também são copiados para `frontend/public/demo/`,
+onde a landing page do app os mostra.
+
 ## Prévia de link
 `npm run og` gera `frontend/public/og-image.png` (1200×630, a imagem do `og:image`): o logo, o nome e
 a frase de posicionamento de `docs/marca.md` ao lado de um recorte de `docs/assets/demo-host.jpg`. Como

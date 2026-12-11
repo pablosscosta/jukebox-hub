@@ -2,7 +2,7 @@
 // fictional data (fixtures.mjs). Two screens are recorded at once and share the same mocked state:
 // the host on a desktop and a guest on a phone. See README.md in this folder.
 import { execFileSync, spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -22,6 +22,8 @@ import { DESKTOP_VIEWPORT, MOBILE_VIEWPORT, frameSvg, layout } from './stage.mjs
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const ASSETS = join(ROOT, 'docs/assets');
+// The landing page shows the stage video: a copy goes where Vite serves static files.
+const LANDING_DEMO = join(ROOT, 'frontend/public/demo');
 // A port of our own, so a dev server you already have running is left alone.
 const APP_URL = 'http://127.0.0.1:5174';
 const API_URL = 'http://127.0.0.1:3000';
@@ -313,6 +315,9 @@ function encode(raw) {
   for (const view of ['demo-host', 'demo-convidado', 'demo']) {
     poster(asset(`${view}.mp4`), asset(`${view}.jpg`));
   }
+  mkdirSync(LANDING_DEMO, { recursive: true });
+  for (const file of ['demo.mp4', 'demo.jpg', 'demo-convidado.mp4', 'demo-convidado.jpg'])
+    copyFileSync(asset(file), join(LANDING_DEMO, file));
 
   // Smaller and with fewer colors than the MP4, so it stays light in the README.
   ffmpeg([

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router';
 import { exchangeLoginCode } from '../api/client';
 import { saveHostToken } from '../auth/hostToken';
 import { Loading } from '../components/Loading';
+import { RequestAccessLink } from '../components/RequestAccessLink';
 import { CONTACT_EMAIL } from '../contact';
 
 // Error codes sent by the backend in ?error=... after the Spotify login.
@@ -62,8 +63,7 @@ export function AuthCallbackPage() {
 function AskForAccess() {
   return CONTACT_EMAIL ? (
     <p className="hint">
-      Para pedir acesso, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
-      informando o e-mail da sua conta Spotify.
+      Peça para liberar a sua conta informando o e-mail dela no Spotify: <RequestAccessLink />
     </p>
   ) : (
     <p className="hint">Para pedir acesso, fale com quem te enviou o link.</p>
