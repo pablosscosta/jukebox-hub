@@ -47,4 +47,9 @@ Saída em `docs/assets/`:
 | `demo-convidado.mp4`, `demo-convidado.jpg` | vídeo e poster da tela do convidado |
 | `demo.gif` | o palco em tamanho menor, para o README |
 
+## Prévia de link
+`npm run og` gera `frontend/public/og-image.png` (1200×630, a imagem do `og:image`): o logo, o nome e
+a frase de posicionamento de `docs/marca.md` ao lado de um recorte de `docs/assets/demo-host.jpg`. Como
+o recorte vem do poster, rode `npm run record` antes quando o visual do app mudar.
+
 O Playwright fica só aqui, com `package.json` próprio: não entra nas dependências do app nem no CI.

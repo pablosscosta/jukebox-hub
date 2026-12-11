@@ -4,7 +4,8 @@
   "description": "Records the demo video of the frontend with a mocked API (dev-only tool).",
   "type": "module",
   "scripts": {
-    "record": "node record.mjs"
+    "record": "node record.mjs",
+    "og": "node og.mjs"
   },
   "devDependencies": {
     "playwright": "1.60.0"
