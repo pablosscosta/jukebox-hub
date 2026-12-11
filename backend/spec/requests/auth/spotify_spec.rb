@@ -9,6 +9,12 @@ RSpec.describe "Spotify login" do
     Rack::Utils.parse_query(URI(response.location).query)
   end
 
+  # A host saved before secret_key_base changed: its tokens can't be decrypted anymore.
+  def create_host_with_old_key(**attributes)
+    old_key = ActiveRecord::Encryption::DerivedSecretKeyProvider.new("an older secret_key_base")
+    ActiveRecord::Encryption.with_encryption_context(key_provider: old_key) { create(:host, **attributes) }
+  end
+
   def redirect_query
     Rack::Utils.parse_query(URI(response.location).query)
   end
@@ -43,6 +49,19 @@ RSpec.describe "Spotify login" do
 
       expect(response.location).to start_with("#{frontend_callback}?code=")
       expect(HostToken.consume_login_code(redirect_query["code"]).spotify_user_id).to eq("spotify-user-1")
+    end
+
+    it "logs a host in again when their saved tokens were encrypted with another key" do
+      host = create_host_with_old_key(spotify_user_id: "spotify-user-1")
+      stub_spotify_token
+      stub_spotify_me
+      spotify_query = start_login
+
+      get "/auth/spotify/callback", params: { code: "auth-code", state: spotify_query["state"] }
+
+      expect(response.location).to start_with("#{frontend_callback}?code=")
+      expect(Host.count).to eq(1)
+      expect(host.reload).to have_attributes(access_token: "new-access-token", refresh_token: "new-refresh-token")
     end
 
     it "proves the PKCE verifier matches the challenge sent at the start" do

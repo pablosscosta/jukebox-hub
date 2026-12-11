@@ -32,5 +32,7 @@ bloqueando esse tipo de cookie cada vez mais.
 - O `EventSource` (SSE) não envia headers. Quando o SSE chegar, o token vai precisar ir de outro jeito
   (ex.: um token curto na query string).
 - Trocar o `secret_key_base` deixa os tokens do Spotify ilegíveis, e os hosts precisam logar de novo.
+  Para isso funcionar, o login carrega o host sem os tokens antigos e só grava os novos: se o Rails
+  lesse os antigos (ele lê para saber se o valor mudou), daria erro ao decifrar.
 - Descartado: cookie de sessão entre domínios (problema dos cookies de terceiros) e servir o frontend
   pela própria API (mudaria o deploy decidido no [ADR 0001](0001-monorepo.md)).
