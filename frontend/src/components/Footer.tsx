@@ -1,11 +1,16 @@
-import { Link } from 'react-router';
+import { NavLink } from 'react-router';
 
-// Present on every page: the privacy policy and the terms are always one click away.
+// Present on every page: what the Jukebox Hub is, the privacy policy and the terms are always one
+// click away, also for a guest who arrived through an invite link. NavLink marks the current page
+// with aria-current.
 export function Footer() {
   return (
     <footer className="site-footer">
-      <Link to="/privacidade">Privacidade</Link>
-      <Link to="/termos">Termos de uso</Link>
+      <NavLink to="/" end>
+        Sobre
+      </NavLink>
+      <NavLink to="/privacidade">Privacidade</NavLink>
+      <NavLink to="/termos">Termos de uso</NavLink>
     </footer>
   );
 }

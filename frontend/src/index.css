@@ -48,6 +48,8 @@
 
 body {
   margin: 0;
+  /* The landing bands reach the screen edges with 100vw, which counts the scrollbar too. */
+  overflow-x: clip;
   background: var(--bg);
 }
 
@@ -337,6 +339,254 @@ legend {
 
 .hero p {
   color: var(--text-secondary);
+}
+
+/* ---------- Landing page ---------- */
+
+/* Wider than the app screens; bands of Noite and Madeira separate the sections. */
+main.landing {
+  max-width: 64rem;
+  padding-bottom: 0;
+}
+
+.landing .notice {
+  margin: 0 auto var(--space-6);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  padding: 8vh 0 var(--space-8);
+}
+
+.landing-hero h1 {
+  font-size: 2.75rem;
+}
+
+.landing-lead {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+}
+
+.host-access {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.host-access .consent {
+  margin: 0;
+}
+
+.host-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.host-access-actions .hint {
+  margin: 0;
+}
+
+.landing a {
+  color: var(--accent);
+}
+
+.landing a.button {
+  color: var(--text);
+}
+
+.landing a.button-primary {
+  color: var(--on-accent);
+}
+
+/* A phone frame around the guest's recording, like in the demo stage. */
+.phone {
+  justify-self: center;
+  width: min(100%, 15rem);
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 32px;
+  background: var(--bg);
+}
+
+.phone video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+/* Full-width band: the background reaches the screen edges, the content keeps the column. */
+.landing-band {
+  margin: 0 calc(50% - 50vw) var(--space-8);
+  padding: var(--space-8) calc(50vw - 50%);
+  background: var(--surface);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.features strong {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+.features span {
+  color: var(--text-secondary);
+}
+
+.icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.features .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.landing-section {
+  margin: 0 0 var(--space-8);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  font-size: 1.05rem;
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* The pause button sits on the video's corner, always reachable by keyboard. */
+.demo-video {
+  position: relative;
+}
+
+.video-toggle {
+  position: absolute;
+  right: var(--space-3);
+  bottom: var(--space-3);
+  width: var(--touch);
+  padding: 0;
+  border-color: var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.video-toggle:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.stage-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* Scrolling to #limites leaves some room above the card. */
+#limites {
+  scroll-margin-top: var(--space-8);
+}
+
+.limits-card {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.limits-card h2 {
+  margin: 0;
+}
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+}
+
+.limits li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.limits .icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+}
+
+.landing-credits {
+  margin: 0;
+  padding: var(--space-6) 0 var(--space-2);
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Phones: one column, the phone right under the login. */
+@media (max-width: 48rem) {
+  .landing-hero,
+  .features,
+  .steps,
+  .limits {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-hero {
+    padding-top: var(--space-6);
+  }
+
+  .landing-hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .phone {
+    width: min(100%, 13rem);
+  }
 }
 
 /* ---------- Now playing ---------- */
