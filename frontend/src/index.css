@@ -113,6 +113,39 @@ a {
   outline-offset: 2px;
 }
 
+/* ---------- Brand: the jukebox arch next to the name ---------- */
+
+/* The logo is a bit taller than the capital letters, with half the arch's width as clear space. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.brand-logo {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+/* The small brand line above the page title (host, guest and legal pages). */
+.brand-line {
+  margin: 0 0 var(--space-1);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.brand-line a,
+.legal .brand-line a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-line a:hover {
+  text-decoration: underline;
+}
+
 /* ---------- Buttons: one primary per screen, then regular, ghost and danger ---------- */
 
 button,
@@ -272,7 +305,7 @@ legend {
   margin-bottom: var(--space-6);
 }
 
-.party-header p {
+.party-header p:not(.brand-line) {
   margin: 0;
   color: var(--text-secondary);
   font-size: 0.9rem;

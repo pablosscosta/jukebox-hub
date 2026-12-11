@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { spotifyLoginUrl } from '../api/client';
 import { getHostToken } from '../auth/hostToken';
+import { Brand } from '../components/Brand';
 
 // Where Spotify users remove an app's access on their side.
 const SPOTIFY_APPS_URL = 'https://www.spotify.com/account/apps/';
@@ -31,7 +32,9 @@ export function HomePage() {
           </a>
         </p>
       )}
-      <h1>Jukebox Hub</h1>
+      <h1>
+        <Brand />
+      </h1>
       <p>Crie uma festa e deixe seus convidados escolherem a próxima música.</p>
       <label className="consent">
         <input
