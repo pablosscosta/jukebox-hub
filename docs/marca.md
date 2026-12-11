@@ -57,9 +57,11 @@ Duas famílias do Google Fonts, licença aberta (OFL):
 | Papel | Fonte | Pesos | Alternativa |
 |---|---|---|---|
 | Títulos, nome da party, números grandes | Bricolage Grotesque | 600, 700 | `system-ui, sans-serif` |
-| Texto, botões, campos | Inter | 400, 500, 600 | `system-ui, sans-serif` |
+| Texto, botões, campos | Inter | 400, 600 | `system-ui, sans-serif` |
 
-Carregar só os pesos listados, com `font-display: swap`.
+Carregar só os pesos listados, com `font-display: swap`. O app serve os arquivos das fontes ele mesmo
+(pacotes `@fontsource`), sem chamar o Google a cada visita: assim o IP de quem usa não vai para o Google
+e a política de privacidade não precisa citá-lo.
 
 ## Logo
 O **arco de jukebox**: a silhueta clássica de uma jukebox, com três linhas dentro que são a fila.
