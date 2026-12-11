@@ -5,6 +5,7 @@ import { clearHostToken, getHostToken } from '../auth/hostToken';
 import { CreatePartyForm } from './host/CreatePartyForm';
 import { DisconnectAccount } from './host/DisconnectAccount';
 import { HostParty } from './host/HostParty';
+import { Brand } from '../components/Brand';
 import { Loading } from '../components/Loading';
 
 // The host's area: shows the running party or lets the host start one.
@@ -53,7 +54,9 @@ export function HostPage() {
     <main>
       <header className="page-header">
         <div>
-          <p className="hint">Jukebox Hub</p>
+          <p className="brand-line">
+            <Brand />
+          </p>
           {host && <h1>Olá, {host.displayName}!</h1>}
         </div>
         <button

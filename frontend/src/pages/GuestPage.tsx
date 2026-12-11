@@ -10,6 +10,7 @@ import {
 import { clearParticipantToken, getParticipantToken } from '../auth/participantToken';
 import { JoinPartyForm } from './guest/JoinPartyForm';
 import { Jukebox } from './party/Jukebox';
+import { Brand } from '../components/Brand';
 import { Loading } from '../components/Loading';
 
 type View =
@@ -91,6 +92,9 @@ function PartyHeader({ party }: { party: PublicParty }) {
   return (
     <header className="party-header">
       <div>
+        <p className="brand-line">
+          <Brand />
+        </p>
         <h1>{party.name}</h1>
         <p>Party de {party.hostName}</p>
       </div>

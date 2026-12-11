@@ -74,7 +74,17 @@ A Developer Policy do Spotify de 08/12/2026 passa a valer em 07/01/2027. Um PR p
   ([marca](marca.md), [ADR 0016](adr/0016-identidade-visual.md))
   - [x] Guia de marca: posicionamento, tom de voz, paleta âmbar, Bricolage Grotesque + Inter e o logo
     do arco de jukebox
-  - [ ] Aplicar no app: tokens de cor e fonte, favicon, prévia de link (Open Graph) e demo regravada
+  - [x] **Aplicar no app** (`feat/apply-brand`)
+    - Cores do guia nos tokens de `index.css`, sem nenhum verde; cada par de texto com contraste de
+      4,5:1 ou mais, e o foco visível em âmbar
+    - Bricolage Grotesque nos títulos (600, 700) e Inter no texto (400, 600), servidas pelo próprio
+      app, sem chamar o Google, com `font-display: swap` e `system-ui` como alternativa
+    - Logo do arco ao lado do nome na página inicial, na página do host, na do convidado e nas páginas
+      legais; favicon com o mesmo logo
+    - Prévia de link: `og:title`, `og:description` com a frase de posicionamento e `og:image` 1200×630
+      com nome, frase e um recorte do produto com dados fictícios
+    - Demo regravada com a marca nova
+    - Logo e links do Spotify continuam como antes, sem o nosso logo colado neles
   - [ ] Landing page em `/`: o que é, como funciona, como foi feito e por quê, com acesso ao app
 - [ ] Votação para pular faixa
 - [ ] Busca de faixas com cache
