@@ -190,7 +190,7 @@ label {
   font-size: 0.9rem;
 }
 
-input:not([type='radio']) {
+input:not([type='radio'], [type='checkbox']) {
   display: block;
   width: 100%;
   min-height: var(--touch);
@@ -294,7 +294,7 @@ legend {
 }
 
 .hero {
-  padding: 18vh 0 var(--space-8);
+  padding: 18vh var(--space-4) var(--space-8);
   text-align: center;
 }
 
@@ -593,9 +593,10 @@ form .hint a {
   color: var(--accent);
 }
 
-/* "Li e aceito..." above the login button: checkbox and text side by side, centered on the hero. */
+/* "Li e aceito..." above the login button: checkbox and text side by side, centered on the hero, in a
+   block of its own so the login button always goes on the line below. */
 .consent {
-  display: inline-flex;
+  display: flex;
   align-items: flex-start;
   gap: var(--space-2);
   max-width: 26rem;
