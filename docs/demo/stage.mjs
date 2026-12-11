@@ -16,14 +16,14 @@ const SCREEN_RADIUS = 36;
 
 // Light stage around a dark app, so the screens stand out; the window chrome stays dark like the app.
 const COLORS = {
-  stage: '#e7e5e4',
+  stage: '#f6eee3',
   chrome: '#2a2a2a',
   chromeDots: ['#f87171', '#fbbf24', '#34d399'],
   address: '#3a3a3a',
   addressText: '#d4d4d4',
   bezel: '#0b0b0b',
   bezelEdge: '#57534e',
-  device: '#15803d',
+  device: '#16120f',
   role: '#44403c',
 };
 
