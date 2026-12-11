@@ -1,28 +1,29 @@
-/* Jukebox Hub: dark theme only, green accent. Colors, spacing and corners are set once here as
-   custom properties; components only use the variables. */
+/* Jukebox Hub: dark theme only, warm amber accent (docs/marca.md). Colors, fonts, spacing and corners
+   are set once here as custom properties; components only use the variables. */
 :root {
   color-scheme: dark;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--font-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 
-  --bg: #121212;
-  --surface: #1c1c1c;
-  --surface-raised: #262626;
-  --border: #2e2e2e;
-  --border-strong: #454545;
-  --text: #f2f2f2;
-  --text-secondary: #a7a7a7;
-  --accent: #1db954;
-  --accent-hover: #1ed760;
-  --on-accent: #0b0b0b;
-  --danger: #f3727f;
-  --danger-bg: #3a1a1e;
+  /* Inter for text, Bricolage Grotesque for headings; both served by the app itself (main.tsx). */
+  --font-text: 'Inter', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+
+  /* Palette from the brand guide. Raised surface, strong border and the error background are
+     derived from it; the contrast of every text pair is listed in docs/marca.md. */
+  --bg: #16120f;
+  --surface: #221c18;
+  --surface-raised: #2c241f;
+  --border: #3a302a;
+  --border-strong: #7d6a5a;
+  --text: #f6eee3;
+  --text-secondary: #b8aa9a;
+  --accent: #ffb23f;
+  --accent-hover: #ffc266;
+  --on-accent: #1a1208;
+  --danger: #ff8a7a;
+  --danger-bg: #3a1f1b;
 
   --radius: 8px;
   --radius-lg: 14px;
@@ -61,6 +62,26 @@ h2,
 h3 {
   margin: 0 0 var(--space-2);
   line-height: 1.25;
+}
+
+/* The brand font for headings; h3 is a small uppercase label and stays in the text font. */
+h1,
+h2 {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-weight: 700;
+}
+
+h2 {
+  font-weight: 600;
+}
+
+/* Inter is loaded up to 600 only: bold text uses it instead of a synthesized 700. */
+strong,
+b {
+  font-weight: 600;
 }
 
 h1 {
@@ -186,7 +207,8 @@ input::placeholder {
   color: var(--text-secondary);
 }
 
-input[type='radio'] {
+input[type='radio'],
+input[type='checkbox'] {
   accent-color: var(--accent);
   width: 1.1rem;
   height: 1.1rem;
@@ -312,7 +334,7 @@ legend {
 .now-playing-title {
   margin: 0;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -440,7 +462,7 @@ legend {
   background: var(--accent);
   color: var(--on-accent);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: middle;
   white-space: nowrap;
 }
