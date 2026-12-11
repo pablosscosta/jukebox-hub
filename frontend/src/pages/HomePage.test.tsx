@@ -95,4 +95,12 @@ describe('HomePage', () => {
       'page',
     );
   });
+
+  it('leaves "Sobre" out of the footer on the landing page itself', () => {
+    renderAt('/');
+
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).queryByRole('link', { name: 'Sobre' })).not.toBeInTheDocument();
+    expect(within(footer).getByRole('link', { name: 'Privacidade' })).toBeInTheDocument();
+  });
 });
