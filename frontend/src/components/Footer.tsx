@@ -1,14 +1,14 @@
-import { NavLink } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 
-// Present on every page: what the Jukebox Hub is, the privacy policy and the terms are always one
-// click away, also for a guest who arrived through an invite link. NavLink marks the current page
-// with aria-current.
+// Present on every page: the privacy policy and the terms are always one click away. "Sobre" leads
+// to the landing page, so it is left out on the landing page itself. NavLink marks the current
+// page with aria-current.
 export function Footer() {
+  const onLanding = useLocation().pathname === '/';
+
   return (
     <footer className="site-footer">
-      <NavLink to="/" end>
-        Sobre
-      </NavLink>
+      {!onLanding && <NavLink to="/">Sobre</NavLink>}
       <NavLink to="/privacidade">Privacidade</NavLink>
       <NavLink to="/termos">Termos de uso</NavLink>
     </footer>
