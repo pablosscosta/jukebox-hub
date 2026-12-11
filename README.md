@@ -55,6 +55,8 @@ acesso. Convidados entram pelo link, sem conta.
 - A fila toca sozinha no Spotify do host: a próxima música entra quando a atual acaba, e o host pode
   pular, remover ou tocar uma música direto pelo app do Spotify (ela "fura a fila" e a fila volta depois).
 - Fila e música tocando atualizadas ao vivo em todos os celulares (SSE), sem recarregar a página.
+- Página inicial que apresenta o produto, com a demo em vídeo, os limites da versão de demonstração e
+  um botão para pedir acesso.
 - Interface escura pensada para o celular: a música tocando no topo, com capa e barra de progresso.
 - O host encerra a party (a música para e os convidados ficam sabendo na hora); sem atividade por 6 h,
   ela encerra sozinha, e os dados são apagados no dia seguinte.
